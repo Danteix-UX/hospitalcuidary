@@ -29,6 +29,7 @@ const PETCLUB_DONATION_URL = buildWhatsAppUrl(
 const GOOGLE_MAPS_URL = "https://www.google.com/maps/place/Cuidary+-+Hospital+Veterin%C3%A1rio+24+horas/@-20.6744341,-44.0668394,1384m/data=!3m1!1e3!4m6!3m5!1s0xa16ddd87db6107:0xdc00b321d6ce76b0!8m2!3d-20.672873!4d-44.064612!16s%2Fg%2F11nvvbs1vf?hl=pt_BR&entry=ttu&g_ep=EgoyMDI2MDkyMC4wIKXMDSoASAFQAw%3D%3D";
 const WAZE_URL = `https://waze.com/ul?q=${encodeURIComponent(ADDRESS)}&navigate=yes&utm_source=cuidary_site`;
 const INSTAGRAM_URL = "https://www.instagram.com/cuidary.oficial/";
+const CAPTURE_ENDPOINT = import.meta.env.VITE_CUIDARY_CAPTURE_ENDPOINT || "";
 
 const planSlugByName = {
   Basic: "basic",
@@ -1768,6 +1769,86 @@ function FloatingWhatsApp() {
   );
 }
 
+function InaugurationCapturePage() {
+  const [status, setStatus] = useState("idle");
+  const [whatsapp, setWhatsapp] = useState("");
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (!CAPTURE_ENDPOINT) {
+      setStatus("unavailable");
+      return;
+    }
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.whatsapp = whatsapp.replace(/\D/g, "");
+    if (data.whatsapp.length < 10 || data.whatsapp.length > 13) {
+      setStatus("invalid-phone");
+      return;
+    }
+    setStatus("sending");
+    try {
+      await fetch(CAPTURE_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+      });
+      form.reset();
+      setWhatsapp("");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  useSeoMetadata({
+    title: "Inauguração Cuidary | Cadastre você e seu pet",
+    description: "Cadastre-se para acompanhar as novidades da inauguração do Hospital Veterinário Cuidary.",
+    path: "/inauguracao",
+  });
+
+  return (
+    <main className="capture-page">
+      <div className="capture-glow capture-glow--one" aria-hidden="true" />
+      <div className="capture-glow capture-glow--two" aria-hidden="true" />
+      <a className="capture-logo" href="/" aria-label="Cuidary — início"><Logo className="header-logo" variant="dark" /></a>
+      <section className="capture-layout" aria-labelledby="capture-title">
+        <div className="capture-copy">
+          <p className="eyebrow">Um novo jeito de cuidar está chegando</p>
+          <h1 id="capture-title">A Cuidary está quase pronta para receber vocês.</h1>
+          <p>Estamos preparando uma casa de cuidado, acolhimento e saúde para os pets de Entre Rios de Minas e região.</p>
+          <div className="capture-note"><span aria-hidden="true">✦</span><span>Deixe seus dados para acompanhar as novidades da inauguração.</span></div>
+        </div>
+        <form className="capture-card" onSubmit={submit}>
+          <div className="capture-card-heading">
+            <span className="capture-step">CADASTRO DE INTERESSE</span>
+            <h2>Conta pra gente sobre vocês</h2>
+            <p>Preencha os campos para receber novidades.</p>
+          </div>
+          <label>Nome<input name="nome" type="text" autoComplete="name" placeholder="Seu nome" required maxLength={120} /></label>
+          <label>WhatsApp<input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(31) 99999-9999" value={whatsapp} onChange={(event) => setWhatsapp(event.target.value.replace(/[^0-9+()\s-]/g, ""))} required /></label>
+          <label>Cidade<input name="cidade" type="text" autoComplete="address-level2" placeholder="Sua cidade" required maxLength={100} /></label>
+          <div className="capture-form-row">
+            <label>Espécie<select name="especie" defaultValue="" required><option value="" disabled>Selecione</option><option value="Cão">Cão</option><option value="Gato">Gato</option></select></label>
+            <label>Quantidade de pets<input name="quantidade" type="text" inputMode="numeric" placeholder="Ex.: 2" required maxLength={3} /></label>
+          </div>
+          <label>Nomes dos pets<input name="nomesPets" type="text" placeholder="Ex.: Mel, Bento" required maxLength={250} /><small>Se tiver mais de um, pode separar por vírgula.</small></label>
+          <button className="button capture-submit" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Enviando..." : "Quero receber novidades"}<span aria-hidden="true">›</span>
+          </button>
+          {status === "sent" && <p className="capture-feedback capture-feedback--success" role="status">Cadastro enviado! Em breve compartilharemos novidades da inauguração.</p>}
+          {status === "invalid-phone" && <p className="capture-feedback" role="alert">Confira o WhatsApp com DDD, usando apenas um número válido.</p>}
+          {status === "unavailable" && <p className="capture-feedback" role="alert">O cadastro estará disponível em breve. Tente novamente mais tarde.</p>}
+          {status === "error" && <p className="capture-feedback" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente novamente.</p>}
+          <p className="capture-privacy">Usaremos essas informações somente para contato sobre a inauguração da Cuidary.</p>
+        </form>
+      </section>
+      <footer className="capture-footer">Cuidary — Hospital Veterinário · Entre Rios de Minas</footer>
+    </main>
+  );
+}
+
 export default function App() {
   const [locationKey, setLocationKey] = useState(`${window.location.pathname}${window.location.search}${window.location.hash}`);
   const route = window.location.hash || "#inicio";
@@ -1784,6 +1865,7 @@ export default function App() {
   }, []);
 
   const planEntry = Object.entries(planSeo).find(([slug]) => pathname === `/planos/${slug}`);
+  const isCapturePage = pathname === "/inauguracao";
   const seoPage = seoPages.find((page) => pathname === `/${page.slug}`);
   const teamPage = teamPages.find((page) => pathname === `/${page.slug}`);
 
@@ -1852,6 +1934,7 @@ export default function App() {
   }, [locationKey, pathname, route]);
 
   if (planEntry) return <><CoveragePage initialPlanName={planEntry[1].planName} /><FloatingWhatsApp /></>;
+  if (isCapturePage) return <InaugurationCapturePage />;
   if (seoPage) return <><SeoLandingPage page={seoPage} /><FloatingWhatsApp /></>;
   if (teamPage) return <><TeamSeoPage page={teamPage} /><FloatingWhatsApp /></>;
 
