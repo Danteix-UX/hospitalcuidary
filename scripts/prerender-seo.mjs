@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SEO_BASE_URL, seoPages, planSeo, teamPages } from "../src/seoData.js";
+import { SEO_BASE_URL, seoPages, planSeo, hiddenPlanSlugs, teamPages } from "../src/seoData.js";
 
 const dist = new URL("../dist/", import.meta.url);
 const distPath = fileURLToPath(dist);
@@ -13,7 +13,7 @@ const business = (url) => ({
   "@id": `${SEO_BASE_URL}/#hospital`,
   name: "Cuidary - Hospital Veterinário 24 horas",
   url,
-  telephone: "+55 31 9911-6515",
+  telephone: "+55 31 99911-6515",
   taxID: "58.545.751/0001-73",
   hasMap: mapsUrl,
   sameAs: ["https://www.instagram.com/cuidary.oficial/"],
@@ -47,7 +47,7 @@ const routeEntries = [
       },
     ],
   })),
-  ...Object.entries(planSeo).map(([slug, page]) => ({
+  ...Object.entries(planSeo).filter(([slug]) => !hiddenPlanSlugs.has(slug)).map(([slug, page]) => ({
     path: `/planos/${slug}`,
     title: page.title,
     description: page.description,
@@ -90,6 +90,7 @@ const replaceMeta = (html, entry) => {
     .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeAttr(entry.title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttr(entry.description)}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
+    .replace(/\s*<script id="website-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace(/<script id="seo-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, `<script id="seo-jsonld" type="application/ld+json">${JSON.stringify(entry.schema)}</script>`);
 };
 for (const entry of routeEntries) {
