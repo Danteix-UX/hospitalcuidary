@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hospitalcuidary.vercel.app"
+        }
+      ],
+      "destination": "https://www.cuidary.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
