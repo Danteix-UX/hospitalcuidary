@@ -289,7 +289,6 @@ export const premiumSizeOptions = [
     hint: "até 10 kg",
     image: "pet-size-small.png",
     monthly: 279.9,
-    annual: 3069.8,
   },
   {
     id: "medium",
@@ -297,7 +296,6 @@ export const premiumSizeOptions = [
     hint: "de 10,1 a 25 kg",
     image: "pet-size-medium.png",
     monthly: 399.9,
-    annual: 4355.8,
   },
   {
     id: "large",
@@ -305,6 +303,5 @@ export const premiumSizeOptions = [
     hint: "acima de 25 kg",
     image: "pet-size-large.png",
     monthly: 499.9,
-    annual: 5440.8,
   },
 ];
