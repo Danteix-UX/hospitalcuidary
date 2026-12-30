@@ -25,9 +25,6 @@ const buildWhatsAppUrl = (message) =>
 const WHATSAPP_URL = buildWhatsAppUrl(
   "Olá, gostaria de falar com a equipe Cuidary.",
 );
-const PETCLUB_DONATION_URL = buildWhatsAppUrl(
-  "Olá, quero contratar o Pet Club e ajudar os pets de ONGs.",
-);
 const GOOGLE_MAPS_URL = "https://www.google.com/maps/place/Cuidary+-+Hospital+Veterin%C3%A1rio+24+horas/@-20.6744341,-44.0668394,1384m/data=!3m1!1e3!4m6!3m5!1s0xa16ddd87db6107:0xdc00b321d6ce76b0!8m2!3d-20.672873!4d-44.064612!16s%2Fg%2F11nvvbs1vf?hl=pt_BR&entry=ttu&g_ep=EgoyMDI2MDkyMC4wIKXMDSoASAFQAw%3D%3D";
 const WAZE_URL = `https://waze.com/ul?q=${encodeURIComponent(ADDRESS)}&navigate=yes&utm_source=cuidary_site`;
 const INSTAGRAM_URL = "https://www.instagram.com/cuidary.oficial/";
@@ -194,6 +191,7 @@ const catPlanFeatures = [
   ["Castração", "Proced. + anestesia"],
   ["Telemedicina 24h", "Incluso"],
   ["Assistência Funerária Pet", "Inclusa"],
+  ["Táxi pet", "Não incluso"],
   ["Demais procedimentos", "20% OFF"],
 ];
 
@@ -220,7 +218,6 @@ const plans = [
     name: "Plano Basic",
     shortName: "Basic",
     monthly: 37,
-    annual: 399,
     procedureDiscount: 10,
     discounts: ["Incluso", "Incluso", "Incluso", "10% OFF"],
   },
@@ -228,7 +225,6 @@ const plans = [
     name: "Plano Premium",
     shortName: "Premium",
     monthly: 279.9,
-    annual: 3069.8,
     procedureDiscount: 20,
     featured: true,
     discounts: ["Incluso", "Incluso", "Incluso", "20% OFF"],
@@ -237,7 +233,6 @@ const plans = [
     name: "Plano Essencial",
     shortName: "Essencial",
     monthly: 69.99,
-    annual: 755.9,
     procedureDiscount: 20,
     discounts: ["Incluso", "Incluso", "Incluso", "20% OFF"],
   },
@@ -245,7 +240,6 @@ const plans = [
     name: "Cat Premium",
     shortName: "Cat Premium",
     monthly: 149.9,
-    annual: 1658.8,
     procedureDiscount: 20,
     cat: true,
     discounts: ["Incluso", "Incluso", "Incluso", "20% OFF"],
@@ -366,10 +360,11 @@ const planComparisonRows = [
   },
   {
     label: "Táxi pet",
+    note: "Premium: até 15 km a partir da Cuidary. Ida e volta juntas contam como uma utilização.",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
-      Premium: { text: "2 inclusos/mês", tone: "premium" },
+      Essencial: { text: "Não incluso", tone: "unavailable" },
+      Premium: { text: "2 por mês, até 15 km", tone: "premium" },
       "Cat Premium": { text: "Não incluso", tone: "unavailable" },
     },
   },
@@ -870,9 +865,8 @@ function Marquee({ reverse = false }) {
   );
 }
 
-function PlanCard({ plan, billing }) {
-  const price = billing === "monthly" ? plan.monthly : plan.annual;
-  const cycle = billing === "monthly" ? "/mês" : "/ano";
+function PlanCard({ plan }) {
+  const price = plan.monthly;
   return (
     <article className={plan.featured ? "plan-card featured" : "plan-card"}>
       {plan.featured && <span className="recommended">Indicado</span>}
@@ -883,7 +877,7 @@ function PlanCard({ plan, billing }) {
         {plan.featured && <small>a partir</small>}
         <span className="currency">R$</span>
         <strong>{Number.isInteger(price) ? price : price.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-        <span>{cycle}</span>
+        <span>/mês</span>
       </div>
       <Button
         href={buildWhatsAppUrl(
@@ -897,10 +891,14 @@ function PlanCard({ plan, billing }) {
       <ul className="feature-list">
         {plan.cat
           ? catPlanFeatures.map(([feature, benefit]) => (
-              <li key={feature}><span>{feature}</span><small>{benefit}</small></li>
+              <li key={feature}>
+                <span>{feature}</span>
+                <small className={feature === "Táxi pet" ? "benefit-chip unavailable" : undefined}>{benefit}</small>
+              </li>
             ))
           : planFeatures.map((feature) => {
-              let benefit = `${plan.procedureDiscount}% OFF`;
+              const taxiUnavailable = plan.shortName === "Essencial" && feature === "Táxi pet";
+              let benefit = taxiUnavailable ? "Não incluso" : `${plan.procedureDiscount}% OFF`;
               if (feature === "Consulta") benefit = "4 consultas inclusas";
               if (feature === "Urgência e Emergência 24h") benefit = "Incluso";
               if (feature === "Vacinas V10, Raiva e Quíntupla") benefit = "3 vacinas inclusas";
@@ -909,8 +907,18 @@ function PlanCard({ plan, billing }) {
               if (plan.featured && feature === "Castração") benefit = "Proced. + anestesia";
               if (plan.featured && feature === "Banho") benefit = "2 por mês";
               if (plan.featured && feature === "Tosa higiênica") benefit = "1 por mês";
-              if (plan.featured && feature === "Táxi pet") benefit = "2 por mês";
-              return <li key={feature}><span>{feature}</span><small>{benefit}</small></li>;
+              if (plan.featured && feature === "Táxi pet") benefit = "2 por mês, até 15 km";
+              return (
+                <li key={feature}>
+                  <span>
+                    {feature}
+                    {plan.featured && feature === "Táxi pet" && (
+                      <span className="taxi-note">Ida e volta contam como 1 uso</span>
+                    )}
+                  </span>
+                  <small className={taxiUnavailable ? "benefit-chip unavailable" : undefined}>{benefit}</small>
+                </li>
+              );
             })}
       </ul>
       <a
@@ -925,7 +933,6 @@ function PlanCard({ plan, billing }) {
 }
 
 function Club() {
-  const [billing, setBilling] = useState("monthly");
   const planCarouselRef = useMobileCarousel(".plan-card", 5200);
 
   return (
@@ -948,60 +955,12 @@ function Club() {
           O Pet Club da Cuidary é um programa de benefícios exclusivo para clientes que
           querem cuidar do seu pet com segurança e economia.
         </p>
-        <div className="billing-toggle" aria-label="Periodicidade do plano">
-          <button
-            className={billing === "monthly" ? "active" : ""}
-            type="button"
-            onClick={() => setBilling("monthly")}
-          >
-            Mensal
-          </button>
-          <button
-            className={billing === "annual" ? "active" : ""}
-            type="button"
-            onClick={() => setBilling("annual")}
-          >
-            Anual
-          </button>
-        </div>
       </div>
 
       <div className="container plan-grid" id="planos" ref={planCarouselRef}>
         {visiblePlans.map((plan) => (
-          <PlanCard key={plan.name} plan={plan} billing={billing} />
+          <PlanCard key={plan.name} plan={plan} />
         ))}
-      </div>
-
-      <div className="container donation">
-        <div className="donation-message">
-          <span className="donation-kicker">A cada plano</span>
-          <span className="donation-line donation-line-orange">
-            <strong>contratado</strong>
-            <PetPill image="pet-pill-dog.png" className="donation-dog" />
-            <strong>doamos</strong>
-          </span>
-          <span className="donation-line donation-line-food">
-            <b>1KG</b>
-            <span>de ração</span>
-            <PetPill image="pet-pill-cat.png" className="donation-cat" />
-            <span>para protetores</span>
-          </span>
-        </div>
-        <div className="donation-mobile-message">
-          <span>A cada plano contratado</span>
-          <div>
-            <PetPill image="pet-pill-dog.png" />
-            <strong>Doamos 1KG</strong>
-            <PetPill image="pet-pill-cat.png" />
-          </div>
-          <p>de ração para protetores animais</p>
-        </div>
-        <div className="donation-action">
-          <a href={PETCLUB_DONATION_URL} target="_blank" rel="noreferrer">
-            Ajude cuidar dos pets 💜
-          </a>
-          <small>Proteja seu pet e ajude a ONGs e protetores animais da região.</small>
-        </div>
       </div>
     </section>
   );
@@ -1073,14 +1032,20 @@ function CoverageBenefit({ category, procedure, plan }) {
   if (category.id === "estetica") {
     const premiumIncluded = ["Táxi pet", "Corte de unhas", "Banho", "Tosa higiênica"].includes(procedure.name);
     const includedAesthetic = !plan.cat && plan.shortName === "Premium" && premiumIncluded;
-    let benefit = includedAesthetic ? "Incluso" : `${plan.procedureDiscount}% OFF`;
-    if (includedAesthetic && procedure.name === "Táxi pet") benefit = "Incluso • 2 por mês";
+    const taxiUnavailable = (plan.shortName === "Essencial" || plan.cat) && procedure.name === "Táxi pet";
+    let benefit = taxiUnavailable ? "Não incluso" : includedAesthetic ? "Incluso" : `${plan.procedureDiscount}% OFF`;
+    if (includedAesthetic && procedure.name === "Táxi pet") benefit = "Incluso • 2 por mês, até 15 km";
     if (includedAesthetic && procedure.name === "Banho") benefit = "Incluso • 2 por mês";
     if (includedAesthetic && procedure.name === "Tosa higiênica") benefit = "Incluso • 1 por mês";
     return (
       <tr>
-        <td data-label="Serviço"><strong className="aesthetic-service-name">{procedure.name}</strong></td>
-        <td data-label="Seu benefício"><span className={`benefit-chip ${includedAesthetic ? "included" : "discount"}`}>{benefit}</span></td>
+        <td data-label="Serviço">
+          <strong className="aesthetic-service-name">{procedure.name}</strong>
+          {includedAesthetic && procedure.name === "Táxi pet" && (
+            <span className="taxi-note">Ida e volta juntas contam como uma utilização.</span>
+          )}
+        </td>
+        <td data-label="Seu benefício"><span className={`benefit-chip ${taxiUnavailable ? "unavailable" : includedAesthetic ? "included" : "discount"}`}>{benefit}</span></td>
       </tr>
     );
   }
@@ -1172,7 +1137,10 @@ function PlanComparison() {
           <tbody>
             {planComparisonRows.map((row) => (
               <tr key={row.label}>
-                <th scope="row">{row.label}</th>
+                <th scope="row">
+                  {row.label}
+                  {row.note && <span className="taxi-note">{row.note}</span>}
+                </th>
                 {comparisonPlans.map((plan) => {
                   const benefit = row.values[plan.shortName];
                   return (
@@ -1203,7 +1171,10 @@ function PlanComparison() {
             <ul>
               {planComparisonRows.slice(1).map((row) => (
                 <li key={row.label}>
-                  <span>{row.label}</span>
+                  <span>
+                    {row.label}
+                    {plan.featured && row.note && <span className="taxi-note">{row.note}</span>}
+                  </span>
                   <ComparisonValue benefit={row.values[plan.shortName]} />
                 </li>
               ))}
@@ -1237,7 +1208,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
         if (
           selectedPlan.cat &&
           category.id === "estetica" &&
-          ["Táxi pet", "Corte de unhas", "Banho", "Tosa higiênica", "Tosa na tesoura", "Desembolar", "Tosa na máquina"].includes(procedureName)
+          ["Corte de unhas", "Banho", "Tosa higiênica", "Tosa na tesoura", "Desembolar", "Tosa na máquina"].includes(procedureName)
         ) return false;
         const searchable =
           typeof procedure === "string"
@@ -1322,8 +1293,9 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                     Quatro consultas generalistas, urgência, emergência, Raiva, V10 e
                     Quíntupla estão inclusas. Na castração, somente o procedimento e a
                     anestesia estão inclusos após 180 dias; internação e medicamentos têm
-                    20% de desconto. Na estética, são 2 banhos, 1 tosa higiênica e 2
-                    táxis pet por mês. A Assistência Funerária Pet também está inclusa.
+                    20% de desconto. Na estética, são 2 banhos, 1 tosa higiênica e
+                    {" "}2 táxis pet por mês, até 15 km. A Assistência Funerária Pet também está inclusa.
+                    {" "}O táxi pet pode ser usado 2 vezes por mês, até 15 km da Cuidary. Ida e volta juntas contam como uma utilização.
                   </p>
                 ) : (
                   <p>
@@ -1386,7 +1358,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                   <div className="premium-package-benefits">
                     <span><FaBath aria-hidden="true" />2 banhos por mês</span>
                     <span><FaCut aria-hidden="true" />1 tosa higiênica por mês</span>
-                    <span><FaCarSide aria-hidden="true" />2 táxis pet por mês</span>
+                    <span><FaCarSide aria-hidden="true" />2 táxis pet por mês, até 15 km</span>
                     <span><FaCut aria-hidden="true" />Corte de unhas incluso</span>
                   </div>
                 </div>
