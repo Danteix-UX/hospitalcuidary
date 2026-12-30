@@ -32,7 +32,20 @@ const breadcrumb = (...items) => ({
   })),
 });
 
-export const landingSchema = (page) => [hospitalSchema, breadcrumb([page.h1, `/${page.slug}`])];
+// Só serviços confirmados e visíveis na própria página.
+const pageServices = {
+  "urgencia-emergencia-veterinaria-entre-rios-de-minas": "Atendimento veterinário de urgência e emergência",
+  "internacao-veterinaria-entre-rios-de-minas": "Internação veterinária",
+  "cirurgia-veterinaria-entre-rios-de-minas": "Cirurgia veterinária de emergência",
+  "raio-x-veterinario-entre-rios-de-minas": "Raio X veterinário com agendamento",
+  "exames-veterinarios-entre-rios-de-minas": "Exames laboratoriais veterinários",
+};
+const pageService = ({ slug, description }) => pageServices[slug] ? [{
+  "@context": "https://schema.org", "@type": "Service",
+  name: pageServices[slug], description, url: `${SEO_BASE_URL}/${slug}`, provider: hospitalRef,
+}] : [];
+
+export const landingSchema = (page) => [hospitalSchema, ...pageService(page), breadcrumb([page.h1, `/${page.slug}`])];
 export const teamSchema = (page) => [
   hospitalSchema,
   {
