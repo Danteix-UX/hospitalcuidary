@@ -384,7 +384,7 @@ const testimonials = [
 ];
 
 const faqs = [
-  ["Quais serviços a Cuidary oferece em Entre Rios de Minas?", "O Hospital Veterinário Cuidary, em Entre Rios de Minas, tem atendimento veterinário presencial 24 horas, internação com acompanhamento durante a madrugada, cirurgias de emergência de madrugada, exames laboratoriais internos, ultrassom com equipamento próprio, cardiologia com um parceiro que atende no hospital e raio X com agendamento, que não é 24 horas. Para outros serviços, pergunte à equipe."],
+  ["Quais serviços a Cuidary oferece em Entre Rios de Minas?", "O Hospital Veterinário Cuidary, em Entre Rios de Minas, tem atendimento veterinário presencial 24 horas, internação com acompanhamento durante a madrugada, cirurgias de emergência de madrugada, exames laboratoriais internos e ultrassom com equipamento próprio. Com agendamento, há raio X, que não é 24 horas, e cardiologia, feita por um parceiro no hospital. Para outros serviços, pergunte à equipe."],
   ["A Cuidary funciona 24 horas?", "Sim. O hospital mantém atendimento veterinário 24 horas por dia, todos os dias da semana."],
   ["É necessário agendar uma emergência?", "Não. Emergências são recebidas a qualquer hora. Se puder, avise a equipe pelo WhatsApp enquanto estiver a caminho."],
   ["A Cuidary possui raio-X?", "Sim, só com agendamento. O raio X é feito dentro do hospital e nunca funciona 24 horas."],
