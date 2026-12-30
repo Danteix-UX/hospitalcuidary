@@ -468,7 +468,7 @@ export const pageContent = [
     "faq": [
       [
         "Quanto tempo leva de carro de São Brás do Suaçuí, Jeceaba, Lagoa Dourada ou Desterro de Entre Rios até a Cuidary?",
-        "O Hospital Veterinário Cuidary fica em Entre Rios de Minas, atende presencialmente 24 horas e recebe tutores de outras cidades. Tempos aproximados de carro, medidos de dia em 29/12/2026: São Brás do Suaçuí, 21 minutos; Jeceaba, 33; Lagoa Dourada, 36; Desterro de Entre Rios, 38. À noite, o tempo não foi medido."
+        "O Hospital Veterinário Cuidary fica em Entre Rios de Minas, atende presencialmente 24 horas e recebe tutores de outras cidades. Tempos aproximados do Google Maps, com pista livre, até a sede do município: São Brás do Suaçuí, 21 minutos; Jeceaba, 33; Lagoa Dourada, 36; Desterro de Entre Rios, 38. De dia, a viagem pode demorar mais."
       ],
       [
         "Quanto tempo leva de Lagoa Dourada até a Cuidary?",
