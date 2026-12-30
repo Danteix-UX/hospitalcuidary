@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "seo": "node scripts/make-sitemap.mjs",
-    "build": "node scripts/make-sitemap.mjs && vite build && node scripts/prerender-seo.mjs && node scripts/prerender-blog.mjs",
+    "build": "node scripts/make-sitemap.mjs && vite build && node scripts/prerender-blog.mjs && node scripts/prerender-seo.mjs && node scripts/validar-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
