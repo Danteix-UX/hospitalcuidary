@@ -231,7 +231,7 @@ p {
   height: clamp(720px, 54vw, 1034px);
   overflow: hidden;
   color: white;
-  background: #8b745f url("/assets/hero.png") center / cover no-repeat;
+  background: #8b745f url("/assets/hero.webp") center / cover no-repeat;
 }
 
 .hero-shade {
@@ -518,7 +518,7 @@ p {
 .care-banner {
   position: relative;
   min-height: 771px;
-  background: url("/assets/care-banner-cat.png") center / cover no-repeat;
+  background: url("/assets/care-banner-cat.webp") center / cover no-repeat;
 }
 
 .care-banner-inner {
@@ -2114,7 +2114,7 @@ p {
   place-items: center;
   overflow: hidden;
   color: white;
-  background: #473454 url("/assets/gallery-09.png") center 42% / cover no-repeat;
+  background: #473454 url("/assets/gallery-09.webp") center 42% / cover no-repeat;
 }
 
 .coverage-hero::before {
