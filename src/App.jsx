@@ -1616,23 +1616,6 @@ function TeamSeoPage({ page }) {
   );
 }
 
-function Testimonials() {
-  return (
-    <section className="testimonials" id="depoimentos">
-      <div className="container testimonials-heading">
-        <p className="eyebrow">Depoimentos</p>
-        <h2>Quem ama e assina embaixo</h2>
-        <p>Histórias reais de tutores que amam e cuidam dos seus pets como se fossem filhos.</p>
-      </div>
-      <AutoCarousel
-        items={testimonials}
-        type="testimonial"
-        label="Depoimentos em apresentação automática"
-      />
-    </section>
-  );
-}
-
 function FAQ() {
   return (
     <section className="faq-section" id="contato">
@@ -1681,7 +1664,6 @@ function Footer() {
     ["Planos Pet Club", "/#planos"],
     ["Cobertura dos planos", "/planos/premium"],
     ["Blog Cuidary", "/blog"],
-    ["Depoimentos", "/#depoimentos"],
     ["Dúvidas e contato", "/#contato"],
   ];
   const socialLinks = [
@@ -1916,7 +1898,7 @@ export default function App({ serverPath = "/" }) {
     <>
       <Hero />
       <main>
-        <Structure /><Services /><CareBanner /><Team /><Club /><Testimonials /><FAQ />
+        <Structure /><Services /><CareBanner /><Team /><Club /><FAQ />
       </main>
       <Footer />
       <FloatingWhatsApp />
