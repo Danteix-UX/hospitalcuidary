@@ -11,9 +11,5 @@
       "destination": "https://www.cuidary.com.br/:path*",
       "permanent": true
     }
-  ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
   ]
 }

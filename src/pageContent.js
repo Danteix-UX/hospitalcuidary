@@ -160,6 +160,10 @@ export const pageContent = [
     ],
     "faq": [
       [
+        "Para onde levar um animal atropelado em Entre Rios de Minas?",
+        "O Hospital Veterinário Cuidary, na Nossa Senhora das Brotas, 179, em Entre Rios de Minas, atende presencialmente 24 horas, todos os dias, e de madrugada a porta fica aberta. Se a emergência for grave e você estiver longe, procure o atendimento veterinário aberto mais perto de você."
+      ],
+      [
         "Moro em outra cidade. Posso ir à Cuidary?",
         "Pode. O hospital tem um único endereço, em Entre Rios de Minas, e recebe tutores de outros municípios."
       ],
@@ -234,6 +238,10 @@ export const pageContent = [
       }
     ],
     "faq": [
+      [
+        "Onde há internação veterinária com equipe à noite perto de Entre Rios de Minas?",
+        "A internação do Hospital Veterinário Cuidary, em Entre Rios de Minas, tem acompanhamento veterinário durante toda a madrugada. O hospital atende presencialmente 24 horas, todos os dias, e recebe tutores de outras cidades."
+      ],
       [
         "Posso visitar meu animal ou receber notícias?",
         "Pergunte à equipe pelo WhatsApp, que atende 24 horas por dia."
@@ -321,6 +329,10 @@ export const pageContent = [
       }
     ],
     "faq": [
+      [
+        "A Cuidary faz cirurgia veterinária de emergência em Entre Rios de Minas?",
+        "Sim. O Hospital Veterinário Cuidary, em Entre Rios de Minas, faz cirurgias de emergência durante a madrugada e recebe tutores de outras cidades. Quem indica a cirurgia é o veterinário, depois de examinar o animal."
+      ],
       [
         "A cirurgia de emergência só acontece de madrugada?",
         "Há cirurgias de emergência durante a madrugada. Para outros horários, pergunte à equipe pelo WhatsApp, que atende 24 horas."
@@ -455,6 +467,10 @@ export const pageContent = [
     ],
     "faq": [
       [
+        "Quanto tempo leva de carro de São Brás do Suaçuí, Jeceaba, Lagoa Dourada ou Desterro de Entre Rios até a Cuidary?",
+        "O Hospital Veterinário Cuidary fica em Entre Rios de Minas, atende presencialmente 24 horas e recebe tutores de outras cidades. Tempos aproximados do Google Maps, com pista livre, até a sede do município: São Brás do Suaçuí, 21 minutos; Jeceaba, 33; Lagoa Dourada, 36; Desterro de Entre Rios, 38. De dia, a viagem pode demorar mais."
+      ],
+      [
         "Quanto tempo leva de Lagoa Dourada até a Cuidary?",
         "São 34 km pela BR-383, cerca de 36 minutos de carro com pista livre, segundo o Google Maps, de Lagoa Dourada à sede de Entre Rios de Minas, consultado na madrugada de 29/12/2026. De dia ou com chuva, a viagem pode demorar mais. Confira a rota antes de sair."
       ],
@@ -543,6 +559,10 @@ export const pageContent = [
     ],
     "faq": [
       [
+        "A Cuidary faz raio X em Entre Rios de Minas?",
+        "Sim. O Hospital Veterinário Cuidary, em Entre Rios de Minas, faz raio X dentro do hospital, só com agendamento. O atendimento veterinário presencial é 24 horas, todos os dias, mas o raio X nunca é 24 horas."
+      ],
+      [
         "Posso chegar e fazer o raio X na hora?",
         "Não. O raio X é só com agendamento. Se o animal está mal, vá ao hospital sem esperar: o veterinário avalia e orienta os próximos passos."
       ],
@@ -629,6 +649,10 @@ export const pageContent = [
       }
     ],
     "faq": [
+      [
+        "A Cuidary faz ultrassom veterinário?",
+        "Sim. O Hospital Veterinário Cuidary, em Entre Rios de Minas, faz ultrassom com equipamento próprio. Antes de vir só para o ultrassom, confirme o horário com a equipe pelo WhatsApp."
+      ],
       [
         "A Cuidary faz exame de laboratório?",
         "Faz. Os exames laboratoriais são feitos dentro da Cuidary."
@@ -719,6 +743,10 @@ export const pageContent = [
       }
     ],
     "faq": [
+      [
+        "A Cuidary tem atendimento de cardiologia veterinária?",
+        "Sim. Um parceiro de cardiologia vem atender os pacientes no Hospital Veterinário Cuidary, em Entre Rios de Minas. Antes de vir, confirme os dias de atendimento com a equipe pelo WhatsApp."
+      ],
       [
         "A Cuidary é clínica ou hospital?",
         "É um hospital veterinário. O atendimento é presencial, 24 horas, todos os dias."
