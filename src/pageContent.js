@@ -44,7 +44,7 @@ export const pageContent = [
       {
         "h": "Como chegar",
         "p": [
-          "A Cuidary fica na Nossa Senhora das Brotas, 179, em Entre Rios de Minas. Há um único endereço. Tutores de outros municípios podem vir.",
+          "A Cuidary fica na Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas. Há um único endereço. Tutores de outros municípios podem vir.",
           "Não sabe se é caso de ir agora? Escreva no WhatsApp. Quem responde é uma pessoa, 24 horas por dia."
         ]
       },
@@ -146,7 +146,7 @@ export const pageContent = [
       {
         "h": "Como é a chegada",
         "p": [
-          "De madrugada, a porta fica aberta. É só entrar. O endereço é Nossa Senhora das Brotas, 179, em Entre Rios de Minas.",
+          "De madrugada, a porta fica aberta. É só entrar. O endereço é Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas.",
           "Conte à equipe o que houve e desde quando. Se o veterinário indicar, o hospital tem internação com acompanhamento durante a madrugada, cirurgia de emergência e exames de laboratório no mesmo endereço.",
           "O raio X é a exceção: só com agendamento."
         ]
@@ -161,7 +161,7 @@ export const pageContent = [
     "faq": [
       [
         "Para onde levar um animal atropelado em Entre Rios de Minas?",
-        "O Hospital Veterinário Cuidary, na Nossa Senhora das Brotas, 179, em Entre Rios de Minas, atende presencialmente 24 horas, todos os dias, e de madrugada a porta fica aberta. Se a emergência for grave e você estiver longe, procure o atendimento veterinário aberto mais perto de você."
+        "O Hospital Veterinário Cuidary, na Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas, atende presencialmente 24 horas, todos os dias, e de madrugada a porta fica aberta. Se a emergência for grave e você estiver longe, procure o atendimento veterinário aberto mais perto de você."
       ],
       [
         "Moro em outra cidade. Posso ir à Cuidary?",
@@ -233,7 +233,7 @@ export const pageContent = [
       {
         "h": "Como chegar",
         "p": [
-          "A Cuidary fica na Nossa Senhora das Brotas, 179, em Entre Rios de Minas. Tutores de outras cidades também são recebidos."
+          "A Cuidary fica na Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas. Tutores de outras cidades também são recebidos."
         ]
       }
     ],
@@ -324,7 +324,7 @@ export const pageContent = [
       {
         "h": "Como chegar",
         "p": [
-          "Nossa Senhora das Brotas, 179, em Entre Rios de Minas. De madrugada, a porta fica aberta."
+          "Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas. De madrugada, a porta fica aberta."
         ]
       }
     ],
@@ -461,7 +461,7 @@ export const pageContent = [
       {
         "h": "Onde fica",
         "p": [
-          "Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. Chame a Cuidary no WhatsApp, a qualquer hora."
+          "Rua Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. Chame a Cuidary no WhatsApp, a qualquer hora."
         ]
       }
     ],
@@ -553,7 +553,7 @@ export const pageContent = [
       {
         "h": "Onde fica",
         "p": [
-          "Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. É o nosso único endereço. Recebemos tutores de outros municípios."
+          "Rua Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. É o nosso único endereço. Recebemos tutores de outros municípios."
         ]
       }
     ],
@@ -644,7 +644,7 @@ export const pageContent = [
       {
         "h": "Onde fica",
         "p": [
-          "Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. É o nosso único endereço."
+          "Rua Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. É o nosso único endereço."
         ]
       }
     ],
@@ -738,7 +738,7 @@ export const pageContent = [
       {
         "h": "Onde fica",
         "p": [
-          "Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. Temos um só endereço e recebemos tutores de outros municípios. Tem dúvida antes de ir? O WhatsApp tem atendimento humano 24 horas."
+          "Rua Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. Temos um só endereço e recebemos tutores de outros municípios. Tem dúvida antes de ir? O WhatsApp tem atendimento humano 24 horas."
         ]
       }
     ],
