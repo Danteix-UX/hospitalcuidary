@@ -194,7 +194,7 @@ export const planSeo = {
   basic: { name: "Plano Basic", title: "Plano Basic Pet Club | Cuidary", description: "Conheça a cobertura do Plano Basic Pet Club Cuidary e veja serviços inclusos, descontos e carências.", planName: "Basic" },
   premium: { name: "Plano Premium", title: "Plano Premium para Cães | Pet Club Cuidary", description: "Plano Premium para cães com consultas, urgência, vacinas, castração e benefícios de estética conforme o porte.", planName: "Premium" },
   essencial: { name: "Plano Essencial", title: "Plano Essencial Pet Club | Cuidary", description: "Confira os benefícios e descontos do Plano Essencial Pet Club Cuidary para cães.", planName: "Essencial" },
-  "cat-premium": { name: "Cat Premium", title: "Cat Premium: Plano Exclusivo para Gatos | Cuidary", description: "Plano exclusivo para gatos com consultas, urgência, vacinas felinas, banho e corte de unhas.", planName: "Cat Premium" },
+  "cat-premium": { name: "Cat Premium", title: "Cat Premium: Plano Exclusivo para Gatos | Cuidary", description: "Plano exclusivo para gatos com consultas, urgência, emergência e vacinas felinas.", planName: "Cat Premium" },
 };
 
 // Plan metadata is retained above; these slugs are only hidden from public listings/routes.

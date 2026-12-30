@@ -161,7 +161,7 @@ const specialties = [
 ];
 
 const catPlanFeatures = [
-  ["Consultas generalistas", "4 inclusas"],
+  ["Consultas generalistas", "4 por ano"],
   ["Urgência e Emergência 24h", "Incluso"],
   ["Vacinas felinas + Raiva", "Incluso"],
   ["Castração", "Proced. + anestesia"],
@@ -222,6 +222,12 @@ const plans = [
   },
 ];
 
+// O desconto do Essencial vale só para procedimentos elegíveis. Telemedicina e assistência funerária esperam decisão.
+const discountLabel = (plan, item) =>
+  plan.shortName === "Essencial" && !/^(Telemedicina|Assistência Funerária)/.test(item)
+    ? `${plan.procedureDiscount}% se elegível`
+    : `${plan.procedureDiscount}% OFF`;
+
 const hiddenPlanNames = new Set(["Basic"]);
 const visiblePlans = plans.filter((plan) => !hiddenPlanNames.has(plan.shortName));
 
@@ -238,10 +244,10 @@ const planComparisonRows = [
   {
     label: "Consultas generalistas",
     values: {
-      Basic: { text: "4 inclusas", tone: "included" },
-      Essencial: { text: "4 inclusas", tone: "included" },
-      Premium: { text: "4 inclusas", tone: "included" },
-      "Cat Premium": { text: "4 inclusas", tone: "included" },
+      Basic: { text: "4 por ano", tone: "included" },
+      Essencial: { text: "4 por ano", tone: "included" },
+      Premium: { text: "4 por ano", tone: "included" },
+      "Cat Premium": { text: "4 por ano", tone: "included" },
     },
   },
   {
@@ -266,7 +272,7 @@ const planComparisonRows = [
     label: "Desconto nos demais procedimentos",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -293,7 +299,7 @@ const planComparisonRows = [
     label: "Castração",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "Procedimento + anestesia • 180 dias", tone: "premium" },
       "Cat Premium": { text: "Procedimento + anestesia • 180 dias", tone: "premium" },
     },
@@ -302,7 +308,7 @@ const planComparisonRows = [
     label: "Internação",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -311,7 +317,7 @@ const planComparisonRows = [
     label: "Medicamentos",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -320,7 +326,7 @@ const planComparisonRows = [
     label: "Banho",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "2 inclusos/mês", tone: "premium" },
       "Cat Premium": { text: "Não incluso", tone: "unavailable" },
     },
@@ -329,7 +335,7 @@ const planComparisonRows = [
     label: "Tosa higiênica",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "1 inclusa/mês", tone: "premium" },
       "Cat Premium": { text: "Não incluso", tone: "unavailable" },
     },
@@ -875,8 +881,8 @@ function PlanCard({ plan }) {
             ))
           : planFeatures.map((feature) => {
               const taxiUnavailable = plan.shortName === "Essencial" && feature === "Táxi pet";
-              let benefit = taxiUnavailable ? "Não incluso" : `${plan.procedureDiscount}% OFF`;
-              if (feature === "Consulta") benefit = "4 consultas inclusas";
+              let benefit = taxiUnavailable ? "Não incluso" : discountLabel(plan, feature);
+              if (feature === "Consulta") benefit = "4 por ano";
               if (feature === "Urgência e Emergência 24h") benefit = "Incluso";
               if (feature === "Vacinas V10, Raiva e Quíntupla") benefit = "3 vacinas inclusas";
               if (plan.featured && feature === "Telemedicina 24h") benefit = "Incluso";
@@ -1010,7 +1016,7 @@ function CoverageBenefit({ category, procedure, plan }) {
     const premiumIncluded = ["Táxi pet", "Corte de unhas", "Banho", "Tosa higiênica"].includes(procedure.name);
     const includedAesthetic = !plan.cat && plan.shortName === "Premium" && premiumIncluded;
     const taxiUnavailable = (plan.shortName === "Essencial" || plan.cat) && procedure.name === "Táxi pet";
-    let benefit = taxiUnavailable ? "Não incluso" : includedAesthetic ? "Incluso" : `${plan.procedureDiscount}% OFF`;
+    let benefit = taxiUnavailable ? "Não incluso" : includedAesthetic ? "Incluso" : discountLabel(plan, procedure.name);
     if (includedAesthetic && procedure.name === "Táxi pet") benefit = "Incluso • 2 por mês, até 15 km";
     if (includedAesthetic && procedure.name === "Banho") benefit = "Incluso • 2 por mês";
     if (includedAesthetic && procedure.name === "Tosa higiênica") benefit = "Incluso • 1 por mês";
@@ -1044,7 +1050,7 @@ function CoverageBenefit({ category, procedure, plan }) {
             ? "Indisponível"
             : included
               ? "Incluso"
-              : `${plan.procedureDiscount}% OFF`}
+              : discountLabel(plan, procedureName)}
         </span>
       </td>
       <td data-label="Carência">
@@ -1223,7 +1229,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
         <div className="container coverage-hero-content">
           <img src={`${ASSET}/petclub-logo.svg`} alt="Pet Club Cuidary" />
           <p>Planos disponíveis em Entre Rios de Minas e região</p>
-          <h1>As maiores coberturas<br />para o seu pet</h1>
+          <h1>{selectedPlan.cat ? "Cat Premium, para gatos" : selectedPlan.shortName === "Premium" ? "Plano Premium para cães" : selectedPlan.name}</h1>
           <a href="#cobertura-detalhes">Conferir todos os benefícios <span>↓</span></a>
         </div>
       </section>
@@ -1264,10 +1270,10 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                 <span className="coverage-plan-kicker">Você está conferindo</span>
                 <h3>{selectedPlan.name}</h3>
                 {selectedPlan.cat ? (
-                  <p>Quatro consultas generalistas, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto.</p>
+                  <p>Quatro consultas generalistas por ano, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto.</p>
                 ) : selectedPlan.shortName === "Premium" ? (
                   <p>
-                    Quatro consultas generalistas, urgência, emergência, Raiva, V10 e
+                    Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
                     Quíntupla estão inclusas. Na castração, somente o procedimento e a
                     anestesia estão inclusos após 180 dias; internação e medicamentos têm
                     20% de desconto. Na estética, são 2 banhos, 1 tosa higiênica e
@@ -1276,9 +1282,9 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                   </p>
                 ) : (
                   <p>
-                    Quatro consultas generalistas, urgência, emergência, Raiva, V10 e
-                    Quíntupla estão inclusas. Especialistas e os demais procedimentos
-                    têm {selectedPlan.procedureDiscount}% de desconto.
+                    Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
+                    Quíntupla estão inclusas. Há {selectedPlan.procedureDiscount}% de desconto em
+                    procedimentos elegíveis. Consulte a equipe.
                   </p>
                 )}
               </div>
@@ -1389,7 +1395,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
             <div className="coverage-waiting-grid">
               <article>
                 <span>01</span>
-                <strong>4 consultas generalistas selecionadas</strong>
+                <strong>4 consultas generalistas selecionadas por ano</strong>
                 <b>45 dias</b>
               </article>
               <article>
@@ -1432,7 +1438,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
 
           <div className="coverage-legend" aria-label="Legenda da cobertura">
             <span><i className="included" /> Incluso com carência</span>
-            <span><i className="discount" /> {selectedPlan.procedureDiscount}% de desconto sem carência</span>
+            <span><i className="discount" /> {selectedPlan.procedureDiscount}% de desconto {selectedPlan.shortName === "Essencial" ? "em procedimentos elegíveis, " : ""}sem carência</span>
             <b>{visibleCount} {visibleCount === 1 ? "resultado" : "resultados"}</b>
           </div>
 
