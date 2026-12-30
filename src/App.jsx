@@ -81,15 +81,15 @@ function useSeoMetadata({ title, description, path = "/", schema = [] }) {
 }
 
 const gallery = [
-  ["estrutura-consultorio-01.png", "Consultório 01"],
-  ["estrutura-consultorio-02.png", "Consultório 02"],
-  ["estrutura-recepcao.png", "Recepção"],
-  ["estrutura-recepcao-02.png", "Recepção 02"],
-  ["estrutura-sala-banho.png", "Sala de banho"],
-  ["estrutura-corredor.png", "Corredor"],
-  ["estrutura-internacao-01.png", "Internação 01"],
-  ["estrutura-isolamento.png", "Isolamento"],
-  ["estrutura-bloco-cirurgico.png", "Bloco cirúrgico"],
+  ["estrutura-consultorio-01.webp", "Consultório 01"],
+  ["estrutura-consultorio-02.webp", "Consultório 02"],
+  ["estrutura-recepcao.webp", "Recepção"],
+  ["estrutura-recepcao-02.webp", "Recepção 02"],
+  ["estrutura-sala-banho.webp", "Sala de banho"],
+  ["estrutura-corredor.webp", "Corredor"],
+  ["estrutura-internacao-01.webp", "Internação 01"],
+  ["estrutura-isolamento.webp", "Isolamento"],
+  ["estrutura-bloco-cirurgico.webp", "Bloco cirúrgico"],
 ];
 
 const services = [
@@ -123,19 +123,19 @@ const services = [
 
 const team = [
   {
-    image: "staff-magna.png",
+    image: "staff-magna.webp",
     name: "Dra. Magna Colares",
     role: "CRMV 23577",
     slug: "/equipe/dra-magna-colares",
   },
   {
-    image: "staff-lucas.png",
+    image: "staff-lucas.webp",
     name: "Dr. Lucas Fiusa",
     role: "CRMV 28445043",
     slug: "/equipe/dr-lucas-fiusa",
   },
   {
-    image: "staff-isadora.png",
+    image: "staff-isadora.webp",
     name: "Isadora Resende",
     role: "Gerente Administrativa",
     slug: "/equipe/isadora-resende",
