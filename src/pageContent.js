@@ -650,6 +650,10 @@ export const pageContent = [
     ],
     "faq": [
       [
+        "A Cuidary faz ultrassom veterinário?",
+        "Sim. O Hospital Veterinário Cuidary, em Entre Rios de Minas, faz ultrassom com equipamento próprio. Antes de vir só para o ultrassom, confirme o horário com a equipe pelo WhatsApp."
+      ],
+      [
         "A Cuidary faz exame de laboratório?",
         "Faz. Os exames laboratoriais são feitos dentro da Cuidary."
       ],
@@ -739,6 +743,10 @@ export const pageContent = [
       }
     ],
     "faq": [
+      [
+        "A Cuidary tem atendimento de cardiologia veterinária?",
+        "Sim. Um parceiro de cardiologia vem atender os pacientes no Hospital Veterinário Cuidary, em Entre Rios de Minas. Antes de vir, confirme os dias de atendimento com a equipe pelo WhatsApp."
+      ],
       [
         "A Cuidary é clínica ou hospital?",
         "É um hospital veterinário. O atendimento é presencial, 24 horas, todos os dias."
