@@ -11,9 +11,9 @@ function doPost(event) {
     const quantidade = cleanText(payload.quantidade, 3);
     const nomesPets = cleanText(payload.nomesPets, 250);
 
-    if (!nome || !cidade || !quantidade || !nomesPets) throw new Error('Preencha todos os campos.');
+    if (!nome) throw new Error('Nome obrigatório.');
     if (!/^\d{10,13}$/.test(whatsapp)) throw new Error('WhatsApp inválido.');
-    if (especie !== 'Cão' && especie !== 'Gato') throw new Error('Espécie inválida.');
+    if (especie && especie !== 'Cão' && especie !== 'Gato') throw new Error('Espécie inválida.');
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);

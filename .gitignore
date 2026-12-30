@@ -4,3 +4,6 @@ dist/
 *.log
 /*.png
 /*.svg
+
+.vercel
+.env*

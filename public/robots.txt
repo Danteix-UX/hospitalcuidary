@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hospitalcuidary.vercel.app/sitemap.xml
+Sitemap: https://www.cuidary.com.br/sitemap.xml

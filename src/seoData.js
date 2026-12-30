@@ -1,4 +1,4 @@
-export const SEO_BASE_URL = "https://hospitalcuidary.vercel.app";
+export const SEO_BASE_URL = "https://www.cuidary.com.br";
 
 const local = "Entre Rios de Minas, MG";
 const commonFaq = [
@@ -188,6 +188,9 @@ export const planSeo = {
   "cat-premium": { name: "Cat Premium", title: "Cat Premium: Plano Exclusivo para Gatos | Cuidary", description: "Plano exclusivo para gatos com consultas, urgência, vacinas felinas, banho e corte de unhas.", planName: "Cat Premium" },
 };
 
+// Plan metadata is retained above; these slugs are only hidden from public listings/routes.
+export const hiddenPlanSlugs = new Set(["basic"]);
+
 export const teamPages = [
   { slug: "equipe/dra-magna-colares", title: "Dra. Magna Colares | Equipe Cuidary", description: "Conheça a Dra. Magna Colares, médica-veterinária da equipe Cuidary em Entre Rios de Minas.", name: "Dra. Magna Colares", role: "Médica-veterinária", credential: "CRMV 23577", image: "staff-magna.png" },
   { slug: "equipe/dr-lucas-fiusa", title: "Dr. Lucas Fiusa | Equipe Cuidary", description: "Conheça o Dr. Lucas Fiusa, médico-veterinário da equipe Cuidary em Entre Rios de Minas.", name: "Dr. Lucas Fiusa", role: "Médico-veterinário", credential: "CRMV 28445043", image: "staff-lucas.png" },
@@ -196,6 +199,8 @@ export const teamPages = [
 
 export const allSeoRoutes = [
   ...seoPages.map((page) => ({ path: `/${page.slug}`, ...page })),
-  ...Object.entries(planSeo).map(([slug, page]) => ({ path: `/planos/${slug}`, ...page })),
+  ...Object.entries(planSeo)
+    .filter(([slug]) => !hiddenPlanSlugs.has(slug))
+    .map(([slug, page]) => ({ path: `/planos/${slug}`, ...page })),
   ...teamPages.map((page) => ({ path: `/${page.slug}`, ...page })),
 ];
