@@ -11,7 +11,9 @@ import {
 } from "react-icons/fa";
 import { SiWaze } from "react-icons/si";
 import { coverageCategories, premiumSizeOptions } from "./coverageData";
-import { SEO_BASE_URL, hiddenPlanSlugs, planSeo, seoPages, teamPages } from "./seoData";
+import { SEO_BASE_URL, hiddenPlanSlugs, homeSeo, planSeo, seoPages, teamPages } from "./seoData";
+import { hospitalSchema, landingSchema, planSchema, teamSchema } from "./schema";
+import { relatedPages } from "./relatedMap";
 import { blogPosts, blogSchema } from "./blogData";
 import { BlogArticle, BlogIndex } from "./Blog";
 
@@ -68,7 +70,7 @@ function useSeoMetadata({ title, description, path = "/", schema = [] }) {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-    document.querySelectorAll('script[data-cuidary-schema="true"]').forEach((node) => node.remove());
+    document.querySelectorAll('#seo-jsonld, script[data-cuidary-schema="true"]').forEach((node) => node.remove());
     schema.forEach((entry) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
@@ -78,32 +80,6 @@ function useSeoMetadata({ title, description, path = "/", schema = [] }) {
     });
   }, [title, description, path, JSON.stringify(schema)]);
 }
-
-const veterinarySchema = (path = "/") => ({
-  "@context": "https://schema.org",
-  "@type": "VeterinaryCare",
-  name: "Cuidary - Hospital Veterinário 24 horas",
-  url: `${SEO_BASE_URL}${path === "/" ? "" : path}`,
-  telephone: "+55 31 99911-6515",
-  taxID: CNPJ,
-  hasMap: GOOGLE_MAPS_URL,
-  sameAs: [INSTAGRAM_URL],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "R. Nossa Sra. das Brotas, 179",
-    addressLocality: "Entre Rios de Minas",
-    addressRegion: "MG",
-    postalCode: "35490-000",
-    addressCountry: "BR",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: -20.672873, longitude: -44.064612 },
-  openingHoursSpecification: [{
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    opens: "00:00",
-    closes: "23:59",
-  }],
-});
 
 const gallery = [
   ["estrutura-consultorio-01.png", "Consultório 01"],
@@ -127,7 +103,7 @@ const services = [
   },
   {
     title: "Exames & Raio X",
-    text: "Resultado imediato sem precisar sair da cidade",
+    text: "Feitos dentro do hospital",
     icon: "service-lightning.png",
     href: "/exames-veterinarios-entre-rios-de-minas",
   },
@@ -1519,6 +1495,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
             </p>
           </div>
           <PlanComparison />
+          <p className="coverage-guide"><a href="/plano-veterinario-vale-a-pena">Plano veterinário vale a pena? Veja o que comparar</a></p>
         </section>
       </main>
       <Footer />
@@ -1528,7 +1505,8 @@ function CoveragePage({ initialPlanName = "Premium" }) {
 
 
 function SeoLandingPage({ page }) {
-  const related = seoPages.filter((item) => item.slug !== page.slug).slice(0, 6);
+  const related = relatedPages[page.slug].map((slug) => seoPages.find((item) => item.slug === slug));
+  const sections = page.sections.map((section) => (Array.isArray(section) ? { h: section[0], p: [section[1]] } : section));
   return (
     <>
       <section className="seo-page-hero">
@@ -1549,8 +1527,23 @@ function SeoLandingPage({ page }) {
       <main className="seo-page-main">
         <div className="container seo-content-grid">
           <article className="seo-article">
-            {page.sections.map(([heading, body]) => (
-              <section key={heading}><h2>{heading}</h2><p>{body}</p></section>
+            {sections.map(({ h, p = [], lista, depois = [], tabela }) => (
+              <section key={h}>
+                <h2>{h}</h2>
+                {p.map((text) => <p key={text}>{text}</p>)}
+                {lista && <ul className="seo-list">{lista.map((item) => <li key={item}>{item}</li>)}</ul>}
+                {depois.map((text) => <p key={text}>{text}</p>)}
+                {tabela && (
+                  <div className="seo-table" tabIndex={0} role="region" aria-label={h}>
+                    <table>
+                      <thead><tr>{tabela[0].map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead>
+                      <tbody>{tabela.slice(1).map((row) => (
+                        <tr key={row[0]}>{row.map((cell, index) => (index ? <td key={index}>{cell}</td> : <th scope="row" key={index}>{cell}</th>))}</tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
             ))}
             <aside className="seo-local-box">
               <strong>Cuidary • Hospital Veterinário 24 horas</strong>
@@ -1564,6 +1557,12 @@ function SeoLandingPage({ page }) {
                 <details key={question}><summary>{question}</summary><p>{answer}</p></details>
               ))}
             </section>
+            {page.links && (
+              <section className="seo-more">
+                <h2>Veja também</h2>
+                <ul className="seo-list">{page.links.map(({ texto, para }) => <li key={para}><a href={para}>{texto}</a></li>)}</ul>
+              </section>
+            )}
           </article>
           <aside className="seo-sidebar">
             <strong>Serviços relacionados</strong>
@@ -1649,6 +1648,7 @@ function FAQ() {
               <SiWaze aria-hidden="true" /> Waze
             </a>
           </div>
+          <p className="faq-travel"><a href="/vem-de-outra-cidade">Vem de outra cidade? Veja como chegar</a></p>
         </div>
         <div className="accordion">
           {faqs.map(([question, answer]) => (
@@ -1876,10 +1876,12 @@ export function BlogView({ post = null }) {
   );
 }
 
-export default function App() {
-  const [locationKey, setLocationKey] = useState(`${window.location.pathname}${window.location.search}${window.location.hash}`);
-  const route = window.location.hash || "#inicio";
-  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+// serverPath só é usado ao gerar o HTML na montagem do site (scripts/prerender-seo.mjs).
+export default function App({ serverPath = "/" }) {
+  const current = typeof window === "undefined" ? { pathname: serverPath, search: "", hash: "" } : window.location;
+  const [locationKey, setLocationKey] = useState(`${current.pathname}${current.search}${current.hash}`);
+  const route = current.hash || "#inicio";
+  const pathname = current.pathname.replace(/\/+$/, "") || "/";
 
   useEffect(() => {
     const sync = () => setLocationKey(`${window.location.pathname}${window.location.search}${window.location.hash}`);
@@ -1900,10 +1902,10 @@ export default function App() {
   const blogPost = blogPosts.find((post) => pathname === `/blog/${post.slug}`);
 
   let metadata = {
-    title: "Cuidary | Hospital Veterinário 24 Horas em Entre Rios de Minas",
-    description: "Hospital veterinário 24 horas em Entre Rios de Minas com consultas, urgência, emergência, exames, cirurgia, internação e banho e tosa.",
+    title: homeSeo.title,
+    description: homeSeo.description,
     path: "/",
-    schema: [veterinarySchema("/")],
+    schema: [hospitalSchema],
   };
 
   if (isBlog || blogPost) {
@@ -1914,49 +1916,12 @@ export default function App() {
       schema: [blogSchema(blogPost, SEO_BASE_URL)].flat(),
     };
   } else if (seoPage) {
-    const path = `/${seoPage.slug}`;
-    metadata = {
-      title: seoPage.title, description: seoPage.description, path,
-      schema: [
-        veterinarySchema(path),
-        {
-          "@context": "https://schema.org", "@type": "FAQPage",
-          mainEntity: seoPage.faq.map(([question, answer]) => ({
-            "@type": "Question", name: question,
-            acceptedAnswer: { "@type": "Answer", text: answer },
-          })),
-        },
-      ],
-    };
+    metadata = { title: seoPage.title, description: seoPage.description, path: `/${seoPage.slug}`, schema: landingSchema(seoPage) };
   } else if (teamPage) {
-    const path = `/${teamPage.slug}`;
-    metadata = {
-      title: teamPage.title, description: teamPage.description, path,
-      schema: [
-        veterinarySchema(path),
-        {
-          "@context": "https://schema.org", "@type": "Person",
-          name: teamPage.name, jobTitle: teamPage.role,
-          image: `${SEO_BASE_URL}${ASSET}/${teamPage.image}`,
-          worksFor: { "@type": "VeterinaryCare", name: "Cuidary - Hospital Veterinário 24 horas" },
-        },
-      ],
-    };
+    metadata = { title: teamPage.title, description: teamPage.description, path: `/${teamPage.slug}`, schema: teamSchema(teamPage) };
   } else if (planEntry && !hiddenPlanRoute) {
     const [slug, page] = planEntry;
-    const path = `/planos/${slug}`;
-    metadata = {
-      title: page.title, description: page.description, path,
-      schema: [
-        veterinarySchema(path),
-        {
-          "@context": "https://schema.org", "@type": "Service", name: page.name,
-          provider: { "@type": "VeterinaryCare", name: "Cuidary - Hospital Veterinário 24 horas" },
-          areaServed: { "@type": "City", name: "Entre Rios de Minas" },
-          url: `${SEO_BASE_URL}${path}`,
-        },
-      ],
-    };
+    metadata = { title: page.title, description: page.description, path: `/planos/${slug}`, schema: planSchema(slug, page) };
   }
 
   useSeoMetadata(metadata);

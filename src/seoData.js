@@ -1,13 +1,15 @@
+import { pageContent } from "./pageContent.js";
+
 export const SEO_BASE_URL = "https://www.cuidary.com.br";
 
 const local = "Entre Rios de Minas, MG";
 const commonFaq = [
-  ["A Cuidary atende 24 horas?", "Sim. O hospital informa atendimento veterinário 24 horas para urgências, emergências e suporte aos pacientes."],
+  ["A Cuidary atende 24 horas?", "Sim. O atendimento veterinário é presencial, 24 horas, todos os dias. O raio X é só com agendamento."],
   ["Onde fica a Cuidary?", "A Cuidary fica na Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas, Minas Gerais."],
   ["Preciso agendar?", "Para urgências e emergências, procure atendimento imediatamente. Para serviços eletivos, confirme disponibilidade e agendamento pelo WhatsApp."],
 ];
 
-export const seoPages = [
+const basePages = [
   {
     slug: "hospital-veterinario-24-horas-entre-rios-de-minas",
     title: "Hospital Veterinário 24 Horas em Entre Rios de Minas | Cuidary",
@@ -179,6 +181,13 @@ export const seoPages = [
     sections: [["Observe outros sinais", "Mudanças no consumo de água, vômitos, diarreia, dificuldade para urinar, dor, esconder-se mais que o normal e apatia ajudam a equipe a avaliar o caso."], ["Não espere piorar", "Gatos podem esconder sinais de doença. Se houver piora, sintomas importantes ou recusa persistente de alimento, procure avaliação veterinária."]],
     faq: commonFaq,
   },
+];
+
+const contentBySlug = new Map(pageContent.map((page) => [page.slug, page]));
+export const homeSeo = contentBySlug.get("/");
+export const seoPages = [
+  ...basePages.map((page) => contentBySlug.get(page.slug) || page),
+  contentBySlug.get("vem-de-outra-cidade"),
 ];
 
 export const planSeo = {
