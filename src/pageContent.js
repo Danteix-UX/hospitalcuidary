@@ -383,7 +383,7 @@ export const pageContent = [
       {
         "h": "Quanto tempo leva",
         "p": [
-          "Tempos de carro, do centro de cada cidade, medidos de dia, em 29/12/2026. À noite, o tempo não foi medido. Trânsito, chuva e estrada de terra mudam a viagem. Confira a rota antes de sair."
+          "Tempos aproximados do Google Maps, entre cada cidade e a sede de Entre Rios de Minas, consultados na madrugada de 29/12/2026, com pista livre. De dia, com trânsito, chuva ou estrada de terra, a viagem pode demorar mais. Confira a rota antes de sair."
         ],
         "tabela": [
           [
@@ -456,11 +456,11 @@ export const pageContent = [
     "faq": [
       [
         "Quanto tempo leva de Lagoa Dourada até a Cuidary?",
-        "São 34 km pela BR-383, cerca de 36 minutos de carro. O tempo foi medido de dia, do centro da cidade, em 29/12/2026. Trânsito e chuva mudam a viagem. Confira a rota antes de sair."
+        "São 34 km pela BR-383, cerca de 36 minutos de carro com pista livre, segundo o Google Maps, de Lagoa Dourada à sede de Entre Rios de Minas, consultado na madrugada de 29/12/2026. De dia ou com chuva, a viagem pode demorar mais. Confira a rota antes de sair."
       ],
       [
         "Moro em Lagoa Dourada. Posso ir de madrugada?",
-        "Pode. A porta fica aberta e o atendimento é presencial, 24 horas. O tempo de viagem à noite não foi medido. Confira a rota, sem atrasar a saída. Se tiver dúvida, o WhatsApp tem atendimento humano 24 horas. Se for emergência grave, procure o atendimento veterinário aberto mais perto de você. A Cuidary atende a qualquer hora."
+        "Pode. A porta fica aberta e o atendimento é presencial, 24 horas. De Lagoa Dourada são cerca de 36 minutos de carro com pista livre, e a chuva pode aumentar esse tempo. Confira a rota, sem atrasar a saída. Se tiver dúvida, o WhatsApp tem atendimento humano 24 horas. Se for emergência grave, procure o atendimento veterinário aberto mais perto de você. A Cuidary atende a qualquer hora."
       ],
       [
         "A Cuidary tem unidade na minha cidade?",
