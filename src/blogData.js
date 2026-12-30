@@ -61,7 +61,7 @@ const entries = [
 export const blogPosts = entries.map(([title, slug, species, category, source, intro, signs, prevention, care]) => ({
   title, slug, species, category, source: petlove + source, intro, signs, prevention, care,
   investigation: investigations[slug],
-  author: "Carlos Almeida", published: "2026-12-16",
+  author: "Equipe Cuidary", published: "2026-12-16",
   description: `${title}: conheça sinais de atenção, prevenção e quando buscar atendimento veterinário na Cuidary.`,
 }));
 
@@ -81,7 +81,7 @@ export function blogSchema(post, baseUrl) {
       headline: `${post.title}: sinais e cuidados`, description: post.description,
       url, mainEntityOfPage: url, datePublished: post.published, inLanguage: "pt-BR",
       image: `${baseUrl}/assets/blog/${post.slug}.jpg`,
-      author: { "@type": "Person", name: post.author },
+      author: { "@type": "Organization", name: post.author, url: baseUrl },
       publisher: { "@type": "Organization", name: "Cuidary", url: baseUrl },
       dateModified: editorialDocuments[post.slug]?.updated || post.published,
       articleSection: post.category, citation: (editorialDocuments[post.slug]?.references || []).map(source => source.url),

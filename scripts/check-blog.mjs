@@ -15,7 +15,7 @@ for (const post of blogPosts) {
   assert.ok(post.investigation && post.source.startsWith("https://www.petlove.com.br/dicas/"));
   assert.ok(sitemap.includes(url) && index.includes(`/blog/${post.slug}`));
   assert.ok(html.includes(`rel="canonical" href="${url}"`));
-  assert.ok(html.includes('"@type":"BlogPosting"') && html.includes("Carlos Almeida"));
+  assert.ok(html.includes('"@type":"BlogPosting"') && html.includes("Equipe Cuidary") && !html.includes("Carlos Almeida"));
   assert.ok(editorial[post.slug]?.length >= 3);
   const words = editorial[post.slug].map(section => section[1]).join(" ").split(/\s+/).length;
   assert.ok(words >= baseline[post.slug] * 3, `${post.slug}: ${words} não atinge 3x`);
