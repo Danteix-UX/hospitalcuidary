@@ -260,7 +260,7 @@ Inventário compilado do catálogo público do site Cuidary em 29/10/2026. A lis
 
 ## Observações sobre os planos Pet Club
 
-- **Plano Essencial:** quatro consultas generalistas inclusas, urgência/emergência e três vacinas indicadas na comparação do site; desconto de 15% nos demais procedimentos.
+- **Plano Essencial:** quatro consultas generalistas inclusas, urgência/emergência e três vacinas indicadas na comparação do site; 20% de desconto em procedimentos elegíveis.
 - **Plano Premium (cães):** quatro consultas generalistas inclusas, urgência/emergência e três vacinas; 20% de desconto nos demais procedimentos. Castração: procedimento e anestesia inclusos após carência de 180 dias; internação e medicamentos com desconto. O pacote de estética varia por porte.
 - **Cat Premium:** quatro consultas generalistas, urgência/emergência, vacinas felinas indicadas e telemedicina; procedimento e anestesia da castração inclusos após 180 dias. Demais procedimentos têm desconto de 20%. Banho e corte de unhas não fazem parte do plano felino.
 - Carências gerais exibidas: consultas selecionadas, 45 dias; urgência/emergência, 30 dias; vacinas, 60 dias; castração nos planos Premium, 180 dias.

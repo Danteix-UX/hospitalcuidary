@@ -30,7 +30,6 @@ const WHATSAPP_URL = buildWhatsAppUrl(
 const GOOGLE_MAPS_URL = "https://www.google.com/maps/place/Cuidary+-+Hospital+Veterin%C3%A1rio+24+horas/@-20.6744341,-44.0668394,1384m/data=!3m1!1e3!4m6!3m5!1s0xa16ddd87db6107:0xdc00b321d6ce76b0!8m2!3d-20.672873!4d-44.064612!16s%2Fg%2F11nvvbs1vf?hl=pt_BR&entry=ttu&g_ep=EgoyMDI2MDkyMC4wIKXMDSoASAFQAw%3D%3D";
 const WAZE_URL = `https://waze.com/ul?q=${encodeURIComponent(ADDRESS)}&navigate=yes&utm_source=cuidary_site`;
 const INSTAGRAM_URL = "https://www.instagram.com/cuidary.oficial/";
-const CAPTURE_ENDPOINT = import.meta.env.VITE_CUIDARY_CAPTURE_ENDPOINT || "";
 
 const planSlugByName = {
   Basic: "basic",
@@ -161,7 +160,7 @@ const specialties = [
 ];
 
 const catPlanFeatures = [
-  ["Consultas generalistas", "4 inclusas"],
+  ["Consultas generalistas", "4 por ano"],
   ["Urgência e Emergência 24h", "Incluso"],
   ["Vacinas felinas + Raiva", "Incluso"],
   ["Castração", "Proced. + anestesia"],
@@ -222,6 +221,12 @@ const plans = [
   },
 ];
 
+// O desconto do Essencial vale só para procedimentos elegíveis. Telemedicina e assistência funerária esperam decisão.
+const discountLabel = (plan, item) =>
+  plan.shortName === "Essencial" && !/^(Telemedicina|Assistência Funerária)/.test(item)
+    ? `${plan.procedureDiscount}% se elegível`
+    : `${plan.procedureDiscount}% OFF`;
+
 const hiddenPlanNames = new Set(["Basic"]);
 const visiblePlans = plans.filter((plan) => !hiddenPlanNames.has(plan.shortName));
 
@@ -238,10 +243,10 @@ const planComparisonRows = [
   {
     label: "Consultas generalistas",
     values: {
-      Basic: { text: "4 inclusas", tone: "included" },
-      Essencial: { text: "4 inclusas", tone: "included" },
-      Premium: { text: "4 inclusas", tone: "included" },
-      "Cat Premium": { text: "4 inclusas", tone: "included" },
+      Basic: { text: "4 por ano", tone: "included" },
+      Essencial: { text: "4 por ano", tone: "included" },
+      Premium: { text: "4 por ano", tone: "included" },
+      "Cat Premium": { text: "4 por ano", tone: "included" },
     },
   },
   {
@@ -266,7 +271,7 @@ const planComparisonRows = [
     label: "Desconto nos demais procedimentos",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -293,7 +298,7 @@ const planComparisonRows = [
     label: "Castração",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "Procedimento + anestesia • 180 dias", tone: "premium" },
       "Cat Premium": { text: "Procedimento + anestesia • 180 dias", tone: "premium" },
     },
@@ -302,7 +307,7 @@ const planComparisonRows = [
     label: "Internação",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -311,7 +316,7 @@ const planComparisonRows = [
     label: "Medicamentos",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "20% OFF", tone: "discount" },
       "Cat Premium": { text: "20% OFF", tone: "discount" },
     },
@@ -320,7 +325,7 @@ const planComparisonRows = [
     label: "Banho",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "2 inclusos/mês", tone: "premium" },
       "Cat Premium": { text: "Não incluso", tone: "unavailable" },
     },
@@ -329,7 +334,7 @@ const planComparisonRows = [
     label: "Tosa higiênica",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "20% se elegível", tone: "discount" },
       Premium: { text: "1 inclusa/mês", tone: "premium" },
       "Cat Premium": { text: "Não incluso", tone: "unavailable" },
     },
@@ -875,8 +880,8 @@ function PlanCard({ plan }) {
             ))
           : planFeatures.map((feature) => {
               const taxiUnavailable = plan.shortName === "Essencial" && feature === "Táxi pet";
-              let benefit = taxiUnavailable ? "Não incluso" : `${plan.procedureDiscount}% OFF`;
-              if (feature === "Consulta") benefit = "4 consultas inclusas";
+              let benefit = taxiUnavailable ? "Não incluso" : discountLabel(plan, feature);
+              if (feature === "Consulta") benefit = "4 por ano";
               if (feature === "Urgência e Emergência 24h") benefit = "Incluso";
               if (feature === "Vacinas V10, Raiva e Quíntupla") benefit = "3 vacinas inclusas";
               if (plan.featured && feature === "Telemedicina 24h") benefit = "Incluso";
@@ -1010,7 +1015,7 @@ function CoverageBenefit({ category, procedure, plan }) {
     const premiumIncluded = ["Táxi pet", "Corte de unhas", "Banho", "Tosa higiênica"].includes(procedure.name);
     const includedAesthetic = !plan.cat && plan.shortName === "Premium" && premiumIncluded;
     const taxiUnavailable = (plan.shortName === "Essencial" || plan.cat) && procedure.name === "Táxi pet";
-    let benefit = taxiUnavailable ? "Não incluso" : includedAesthetic ? "Incluso" : `${plan.procedureDiscount}% OFF`;
+    let benefit = taxiUnavailable ? "Não incluso" : includedAesthetic ? "Incluso" : discountLabel(plan, procedure.name);
     if (includedAesthetic && procedure.name === "Táxi pet") benefit = "Incluso • 2 por mês, até 15 km";
     if (includedAesthetic && procedure.name === "Banho") benefit = "Incluso • 2 por mês";
     if (includedAesthetic && procedure.name === "Tosa higiênica") benefit = "Incluso • 1 por mês";
@@ -1044,7 +1049,7 @@ function CoverageBenefit({ category, procedure, plan }) {
             ? "Indisponível"
             : included
               ? "Incluso"
-              : `${plan.procedureDiscount}% OFF`}
+              : discountLabel(plan, procedureName)}
         </span>
       </td>
       <td data-label="Carência">
@@ -1223,7 +1228,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
         <div className="container coverage-hero-content">
           <img src={`${ASSET}/petclub-logo.svg`} alt="Pet Club Cuidary" />
           <p>Planos disponíveis em Entre Rios de Minas e região</p>
-          <h1>As maiores coberturas<br />para o seu pet</h1>
+          <h1>{selectedPlan.cat ? "Cat Premium, para gatos" : selectedPlan.shortName === "Premium" ? "Plano Premium para cães" : selectedPlan.name}</h1>
           <a href="#cobertura-detalhes">Conferir todos os benefícios <span>↓</span></a>
         </div>
       </section>
@@ -1264,10 +1269,10 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                 <span className="coverage-plan-kicker">Você está conferindo</span>
                 <h3>{selectedPlan.name}</h3>
                 {selectedPlan.cat ? (
-                  <p>Quatro consultas generalistas, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto.</p>
+                  <p>Quatro consultas generalistas por ano, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto.</p>
                 ) : selectedPlan.shortName === "Premium" ? (
                   <p>
-                    Quatro consultas generalistas, urgência, emergência, Raiva, V10 e
+                    Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
                     Quíntupla estão inclusas. Na castração, somente o procedimento e a
                     anestesia estão inclusos após 180 dias; internação e medicamentos têm
                     20% de desconto. Na estética, são 2 banhos, 1 tosa higiênica e
@@ -1276,9 +1281,9 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                   </p>
                 ) : (
                   <p>
-                    Quatro consultas generalistas, urgência, emergência, Raiva, V10 e
-                    Quíntupla estão inclusas. Especialistas e os demais procedimentos
-                    têm {selectedPlan.procedureDiscount}% de desconto.
+                    Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
+                    Quíntupla estão inclusas. Há {selectedPlan.procedureDiscount}% de desconto em
+                    procedimentos elegíveis. Consulte a equipe.
                   </p>
                 )}
               </div>
@@ -1389,7 +1394,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
             <div className="coverage-waiting-grid">
               <article>
                 <span>01</span>
-                <strong>4 consultas generalistas selecionadas</strong>
+                <strong>4 consultas generalistas selecionadas por ano</strong>
                 <b>45 dias</b>
               </article>
               <article>
@@ -1432,7 +1437,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
 
           <div className="coverage-legend" aria-label="Legenda da cobertura">
             <span><i className="included" /> Incluso com carência</span>
-            <span><i className="discount" /> {selectedPlan.procedureDiscount}% de desconto sem carência</span>
+            <span><i className="discount" /> {selectedPlan.procedureDiscount}% de desconto {selectedPlan.shortName === "Essencial" ? "em procedimentos elegíveis, " : ""}sem carência</span>
             <b>{visibleCount} {visibleCount === 1 ? "resultado" : "resultados"}</b>
           </div>
 
@@ -1611,23 +1616,6 @@ function TeamSeoPage({ page }) {
   );
 }
 
-function Testimonials() {
-  return (
-    <section className="testimonials" id="depoimentos">
-      <div className="container testimonials-heading">
-        <p className="eyebrow">Depoimentos</p>
-        <h2>Quem ama e assina embaixo</h2>
-        <p>Histórias reais de tutores que amam e cuidam dos seus pets como se fossem filhos.</p>
-      </div>
-      <AutoCarousel
-        items={testimonials}
-        type="testimonial"
-        label="Depoimentos em apresentação automática"
-      />
-    </section>
-  );
-}
-
 function FAQ() {
   return (
     <section className="faq-section" id="contato">
@@ -1665,7 +1653,6 @@ function FAQ() {
 }
 
 function Footer() {
-  const [status, setStatus] = useState("");
   const usefulPages = seoPages.slice(0, 8);
   const footerLinks = [
     ["Início", "/#inicio"],
@@ -1677,19 +1664,12 @@ function Footer() {
     ["Planos Pet Club", "/#planos"],
     ["Cobertura dos planos", "/planos/premium"],
     ["Blog Cuidary", "/blog"],
-    ["Depoimentos", "/#depoimentos"],
     ["Dúvidas e contato", "/#contato"],
   ];
   const socialLinks = [
     { label: "Instagram", href: INSTAGRAM_URL, icon: FaInstagram },
     { label: "WhatsApp", href: WHATSAPP_URL, icon: FaWhatsapp },
   ];
-
-  function subscribe(event) {
-    event.preventDefault();
-    setStatus("Cadastro realizado. Obrigado!");
-    event.currentTarget.reset();
-  }
 
   return (
     <footer className="footer">
@@ -1715,12 +1695,6 @@ function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Logo className="footer-logo" />
-          <p>Inscreva-se para receber as novidades!</p>
-          <form onSubmit={subscribe}>
-            <input type="email" required placeholder="Seu e-mail" aria-label="Seu e-mail" />
-            <button type="submit">Inscrever <span aria-hidden="true">›</span></button>
-          </form>
-          <div className="subscribe-status" role="status">{status}</div>
           <div className="socials">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a href={href} aria-label={label} key={label} target="_blank" rel="noreferrer">
@@ -1782,41 +1756,9 @@ function FloatingWhatsApp() {
 }
 
 function InaugurationCapturePage() {
-  const [status, setStatus] = useState("idle");
-  const [whatsapp, setWhatsapp] = useState("");
-
-  const submit = async (event) => {
-    event.preventDefault();
-    if (!CAPTURE_ENDPOINT) {
-      setStatus("unavailable");
-      return;
-    }
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    data.whatsapp = whatsapp.replace(/\D/g, "");
-    if (data.whatsapp.length < 10 || data.whatsapp.length > 13) {
-      setStatus("invalid-phone");
-      return;
-    }
-    setStatus("sending");
-    try {
-      await fetch(CAPTURE_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(data),
-      });
-      form.reset();
-      setWhatsapp("");
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  };
-
   useSeoMetadata({
-    title: "Inauguração Cuidary | Cadastre você e seu pet",
-    description: "Cadastre-se para acompanhar as novidades da inauguração do Hospital Veterinário Cuidary.",
+    title: "Hospital Veterinário Cuidary, em Entre Rios de Minas",
+    description: "O Hospital Veterinário Cuidary está de portas abertas em Entre Rios de Minas, com atendimento presencial 24 horas, todos os dias.",
     path: "/inauguracao",
   });
 
@@ -1824,44 +1766,17 @@ function InaugurationCapturePage() {
     <main className="capture-page">
       <div className="capture-glow capture-glow--one" aria-hidden="true" />
       <div className="capture-glow capture-glow--two" aria-hidden="true" />
-      <a className="capture-logo" href="/" aria-label="Cuidary — início"><Logo className="header-logo" variant="dark" /></a>
-      <section className="capture-layout" aria-labelledby="capture-title">
-        <div className="capture-copy">
-          <h1 id="capture-title" className="capture-art-title">Inauguração Cuidary — Save the Date, 07 de novembro às 16h</h1>
-          <div className="capture-art" aria-hidden="true">
-            <img className="capture-artwork" src={`${ASSET}/headline-save-the-date.svg`} alt="" />
-            <span className="capture-art-pet">
-              <img src={`${ASSET}/inauguration-pomeranian-figma.png`} alt="" />
-            </span>
-          </div>
-          <p className="capture-event-address">Av. Nossa Sra. das Brotas, 179 · Entre Rios de Minas, MG, 35490-000</p>
-          <p className="capture-event-note">Um novo espaço de cuidado, acolhimento e saúde para os pets de Entre Rios de Minas e região.</p>
+      <a className="capture-logo" href="/" aria-label="Cuidary, início"><Logo className="header-logo" variant="dark" /></a>
+      <section className="capture-open" aria-labelledby="capture-title">
+        <h1 id="capture-title">A Cuidary já está de portas abertas</h1>
+        <p>O Hospital Veterinário Cuidary fica em Entre Rios de Minas, MG. O atendimento presencial funciona 24 horas, todos os dias.</p>
+        <p className="capture-event-address">{ADDRESS}</p>
+        <div className="faq-actions">
+          <a className="button whatsapp" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Falar no WhatsApp</a>
+          <a className="button maps" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer"><FaMapMarkerAlt aria-hidden="true" /> Como chegar</a>
         </div>
-        <form className="capture-card" onSubmit={submit}>
-          <div className="capture-card-heading">
-            <span className="capture-step">CADASTRO DE INTERESSE</span>
-            <h2>Conta pra gente sobre vocês</h2>
-            <p>Somente nome e WhatsApp são obrigatórios.</p>
-          </div>
-          <label>Nome<input name="nome" type="text" autoComplete="name" placeholder="Seu nome" required maxLength={120} /></label>
-          <label>WhatsApp<input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(31) 99999-9999" value={whatsapp} onChange={(event) => setWhatsapp(event.target.value.replace(/[^0-9+()\s-]/g, ""))} required /></label>
-          <label>Cidade (opcional)<input name="cidade" type="text" autoComplete="address-level2" placeholder="Sua cidade" maxLength={100} /></label>
-          <div className="capture-form-row">
-            <label>Espécie (opcional)<select name="especie" defaultValue=""><option value="">Selecione</option><option value="Cão">Cão</option><option value="Gato">Gato</option></select></label>
-            <label>Quantidade de pets (opcional)<input name="quantidade" type="text" inputMode="numeric" placeholder="Ex.: 2" maxLength={3} /></label>
-          </div>
-          <label>Nomes dos pets (opcional)<input name="nomesPets" type="text" placeholder="Ex.: Mel, Bento" maxLength={250} /><small>Se tiver mais de um, pode separar por vírgula.</small></label>
-          <button className="button capture-submit" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Enviando..." : "Quero receber novidades"}<span aria-hidden="true">›</span>
-          </button>
-          {status === "sent" && <p className="capture-feedback capture-feedback--success" role="status">Cadastro enviado! Em breve compartilharemos novidades da inauguração.</p>}
-          {status === "invalid-phone" && <p className="capture-feedback" role="alert">Confira o WhatsApp com DDD, usando apenas um número válido.</p>}
-          {status === "unavailable" && <p className="capture-feedback" role="alert">O cadastro estará disponível em breve. Tente novamente mais tarde.</p>}
-          {status === "error" && <p className="capture-feedback" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente novamente.</p>}
-          <p className="capture-privacy">Usaremos essas informações somente para contato sobre a inauguração da Cuidary.</p>
-        </form>
       </section>
-      <footer className="capture-footer">Cuidary — Hospital Veterinário · Entre Rios de Minas</footer>
+      <footer className="capture-footer">Cuidary, Hospital Veterinário · Entre Rios de Minas</footer>
     </main>
   );
 }
@@ -1983,7 +1898,7 @@ export default function App({ serverPath = "/" }) {
     <>
       <Hero />
       <main>
-        <Structure /><Services /><CareBanner /><Team /><Club /><Testimonials /><FAQ />
+        <Structure /><Services /><CareBanner /><Team /><Club /><FAQ />
       </main>
       <Footer />
       <FloatingWhatsApp />
