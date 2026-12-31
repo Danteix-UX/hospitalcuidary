@@ -574,6 +574,7 @@ function Header({ theme = "dark" }) {
         <a href="/#hospital" onClick={() => setOpen(false)}>Hospital</a>
         <a href="/#estrutura" onClick={() => setOpen(false)}>Estrutura</a>
         <a href="/#servicos" onClick={() => setOpen(false)}>Serviços</a>
+        <a href="/banho-e-tosa-entre-rios-de-minas" onClick={() => setOpen(false)}>Banho e tosa</a>
         <a href="/#especialidades" onClick={() => setOpen(false)}>Especialidades</a>
         <a href="/#planos" onClick={() => setOpen(false)}>Pet Club</a>
         <a href="/blog" onClick={() => setOpen(false)}>Blog</a>
@@ -1657,8 +1658,39 @@ function FAQ() {
   );
 }
 
+// Rótulos curtos para caber sem aumentar o rodapé; o título do bloco já diz a cidade.
+const footerPages = [
+  ["Hospital 24 horas", "hospital-veterinario-24-horas-entre-rios-de-minas"],
+  ["Urgência e emergência", "urgencia-emergencia-veterinaria-entre-rios-de-minas"],
+  ["Consulta veterinária", "consulta-veterinaria-entre-rios-de-minas"],
+  ["Exames veterinários", "exames-veterinarios-entre-rios-de-minas"],
+  ["Raio X veterinário", "raio-x-veterinario-entre-rios-de-minas"],
+  ["Internação", "internacao-veterinaria-entre-rios-de-minas"],
+  ["Cirurgia veterinária", "cirurgia-veterinaria-entre-rios-de-minas"],
+  ["Castração de cachorro", "castracao-cachorro-entre-rios-de-minas"],
+  ["Castração de gato", "castracao-gato-entre-rios-de-minas"],
+  ["Vacinas para cães", "vacinas-para-caes-entre-rios-de-minas"],
+  ["Banho e tosa", "banho-e-tosa-entre-rios-de-minas"],
+  ["Vem de outra cidade?", "vem-de-outra-cidade"],
+];
+
+// Seleção de 12 matérias pelo que o tutor mais procura; não listar o blog inteiro aqui.
+const footerPosts = [
+  "cinomose-em-caes",
+  "parvovirose-canina",
+  "doenca-do-carrapato",
+  "leishmaniose-canina",
+  "alergia-em-caes",
+  "otite-em-caes",
+  "sarna-em-caes-e-gatos",
+  "vermes-em-caes-e-gatos",
+  "leptospirose-canina",
+  "doenca-renal-em-gatos",
+  "fiv-e-felv-em-gatos",
+  "esporotricose-felina",
+].map((slug) => blogPosts.find((post) => post.slug === slug));
+
 function Footer() {
-  const usefulPages = seoPages.slice(0, 8);
   const footerLinks = [
     ["Início", "/#inicio"],
     ["Hospital", "/#hospital"],
@@ -1687,14 +1719,20 @@ function Footer() {
             </div>
             <p>Conteúdos diretos sobre atendimento, prevenção e serviços veterinários da Cuidary.</p>
           </div>
-          <nav className="footer-useful-links" aria-label="Informações úteis sobre saúde veterinária">
-            {usefulPages.map((page) => (
-              <a href={`/${page.slug}`} key={page.slug}>
-                <span>{page.h1}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </nav>
+          <div className="footer-useful-groups">
+            <nav aria-labelledby="footer-pages-title">
+              <h3 id="footer-pages-title">Atendimento e serviços</h3>
+              <ul className="footer-useful-links">
+                {footerPages.map(([label, slug]) => <li key={slug}><a href={`/${slug}`}>{label}</a></li>)}
+              </ul>
+            </nav>
+            <nav aria-labelledby="footer-posts-title">
+              <h3 id="footer-posts-title">Dúvidas comuns dos tutores</h3>
+              <ul className="footer-useful-links">
+                {footerPosts.map((post) => <li key={post.slug}><a href={`/blog/${post.slug}`}>{post.title}</a></li>)}
+              </ul>
+            </nav>
+          </div>
         </div>
       </section>
       <div className="container footer-grid">
