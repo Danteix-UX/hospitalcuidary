@@ -4065,7 +4065,7 @@ p {
     min-height: 0;
     padding: 390px 0 72px;
     background-color: #1c1126;
-    background-position: 79% -90px;
+    background-position: 77% 0;
     background-size: auto 640px;
   }
   .seo-page-hero--foto::after {
@@ -4075,7 +4075,7 @@ p {
 @media (max-width: 760px) {
   .seo-page-hero--foto {
     padding: 345px 0 56px;
-    background-position: 82% -105px;
+    background-position: 77% 0;
     background-size: auto 560px;
   }
   .seo-page-hero--foto::after {
