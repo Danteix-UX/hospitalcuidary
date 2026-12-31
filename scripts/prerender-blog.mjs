@@ -25,7 +25,7 @@ try {
       .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escape(title)}" />`)
       .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escape(description)}" />`)
       .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`)
-      .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${post ? `${SEO_BASE_URL}/assets/blog/${post.slug}.jpg` : `${SEO_BASE_URL}/assets/blog/cinomose-em-caes.jpg`}" />`)
+      .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${post ? `${SEO_BASE_URL}/assets/blog/${post.slug}.jpg?v=20261231` : `${SEO_BASE_URL}/assets/blog/cinomose-em-caes.jpg?v=20261231`}" />`)
       .replace(/<meta property="og:type" content="[^"]*"\s*\/>/, `<meta property="og:type" content="${post ? "article" : "website"}" />`)
       .replace(/\s*<script id="website-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, "")
       .replace(/<script id="seo-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/, `<script id="seo-jsonld" type="application/ld+json">${schema}</script>`)

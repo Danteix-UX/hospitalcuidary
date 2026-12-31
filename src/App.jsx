@@ -62,7 +62,7 @@ function useSeoMetadata({ title, description, path = "/", schema = [] }) {
     upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
     upsertMeta('meta[property="og:type"]', { property: "og:type", content: path.startsWith("/blog/") ? "article" : "website" });
     upsertMeta('meta[property="og:url"]', { property: "og:url", content: canonicalUrl });
-    upsertMeta('meta[property="og:image"]', { property: "og:image", content: path.startsWith("/blog/") ? `${SEO_BASE_URL}/assets/blog/${path.split("/").pop()}.jpg` : path === "/blog" ? `${SEO_BASE_URL}/assets/blog/cinomose-em-caes.jpg` : `${SEO_BASE_URL}/assets/hero.png` });
+    upsertMeta('meta[property="og:image"]', { property: "og:image", content: path.startsWith("/blog/") ? `${SEO_BASE_URL}/assets/blog/${path.split("/").pop()}.jpg?v=20261231` : path === "/blog" ? `${SEO_BASE_URL}/assets/blog/cinomose-em-caes.jpg?v=20261231` : `${SEO_BASE_URL}/assets/hero.png` });
     upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {

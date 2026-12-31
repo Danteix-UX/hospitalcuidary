@@ -80,7 +80,7 @@ export function blogSchema(post, baseUrl) {
       "@context": "https://schema.org", "@type": "BlogPosting",
       headline: `${post.title}: sinais e cuidados`, description: post.description,
       url, mainEntityOfPage: url, datePublished: post.published, inLanguage: "pt-BR",
-      image: `${baseUrl}/assets/blog/${post.slug}.jpg`,
+      image: `${baseUrl}/assets/blog/${post.slug}.jpg?v=20261231`,
       author: { "@type": "Organization", name: post.author, url: baseUrl },
       publisher: { "@type": "Organization", name: "Cuidary", url: baseUrl },
       dateModified: editorialDocuments[post.slug]?.updated || post.published,
