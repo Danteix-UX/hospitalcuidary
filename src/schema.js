@@ -39,10 +39,25 @@ const pageServices = {
   "cirurgia-veterinaria-entre-rios-de-minas": "Cirurgia veterinária de emergência",
   "raio-x-veterinario-entre-rios-de-minas": "Raio X veterinário com agendamento",
   "exames-veterinarios-entre-rios-de-minas": "Exames laboratoriais veterinários",
+  "banho-e-tosa-entre-rios-de-minas": "Banho e tosa para cães e gatos, com agendamento",
+};
+// Preços do banho informados por Daniel em 31/12/2026 e visíveis na página.
+const serviceOffers = {
+  "banho-e-tosa-entre-rios-de-minas": [["Banho em cão de porte pequeno", "45.00"], ["Banho em cão de porte médio", "65.00"], ["Banho em cão de porte grande", "95.00"], ["Banho em gato", "65.00"]]
+    .map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "BRL" })),
+};
+// Horário próprio do serviço, quando difere das 24 horas do hospital.
+const serviceHours = {
+  "banho-e-tosa-entre-rios-de-minas": [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
+  ],
 };
 const pageService = ({ slug, description }) => pageServices[slug] ? [{
   "@context": "https://schema.org", "@type": "Service",
   name: pageServices[slug], description, url: `${SEO_BASE_URL}/${slug}`, provider: hospitalRef,
+  ...(serviceOffers[slug] && { offers: serviceOffers[slug] }),
+  ...(serviceHours[slug] && { hoursAvailable: serviceHours[slug] }),
 }] : [];
 
 export const landingSchema = (page) => [hospitalSchema, ...pageService(page), breadcrumb([page.h1, `/${page.slug}`])];
