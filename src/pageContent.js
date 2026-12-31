@@ -381,7 +381,7 @@ export const pageContent = [
   {
     "slug": "vem-de-outra-cidade",
     "title": "Hospital veterinário para quem vem de outra cidade | Cuidary",
-    "description": "Vem de São Brás, Jeceaba, Lagoa Dourada ou Desterro? Veja distância, tempo de carro e como chegar ao hospital veterinário Cuidary.",
+    "description": "Vem de São Brás, Jeceaba, Lagoa Dourada, Desterro, Piedade dos Gerais ou Passa Tempo? Veja distância, tempo de carro e rota até a Cuidary.",
     "h1": "Vem de outra cidade? Veja como chegar à Cuidary",
     "lead": "A Cuidary é um hospital veterinário em Entre Rios de Minas, MG. O atendimento é presencial, 24 horas, todos os dias. Temos um só endereço e recebemos tutores de cidades vizinhas.",
     "sections": [
@@ -427,7 +427,36 @@ export const pageContent = [
             "33 km",
             "38 min",
             "MG-270"
+          ],
+          [
+            "Piedade dos Gerais, MG",
+            "36 km",
+            "68 min",
+            "Estradas locais, por áreas rurais de Desterro e Jeceaba"
+          ],
+          [
+            "Passa Tempo, MG",
+            "56 km",
+            "65 min",
+            "MG-270, passando por Desterro de Entre Rios"
           ]
+        ]
+      },
+      {
+        "h": "Vem de Piedade dos Gerais?",
+        "p": [
+          "São 36 km até a Cuidary, mas a viagem leva cerca de 68 minutos com pista livre. Parte do trajeto é por estradas locais, e não confirmamos como está o piso. Olhe a rota no mapa antes de sair, ainda mais com chuva.",
+          "Esse tempo pesa na decisão. Se for emergência grave, procure o atendimento veterinário aberto mais perto de você.",
+          "Se o caso permite a viagem, o atendimento na Cuidary é presencial, 24 horas, e a porta fica aberta de madrugada. Escreva antes no WhatsApp, que tem atendimento humano a qualquer hora. Se o veterinário já pediu um raio X, combine o horário antes de pegar a estrada: esse exame é só com agendamento."
+        ]
+      },
+      {
+        "h": "Vem de Passa Tempo?",
+        "p": [
+          "O caminho é pela MG-270, passando por Desterro de Entre Rios. São 56 km, cerca de 65 minutos com pista livre.",
+          "Pode haver outro atendimento 24 horas a uma distância parecida da sua casa. Compare as rotas antes de sair. Em emergência grave, vá ao que estiver aberto mais perto.",
+          "A Cuidary pode ajudar quando o animal precisa passar a noite internado: a internação tem acompanhamento veterinário durante a madrugada. Também fazemos cirurgias de emergência de madrugada.",
+          "Seu animal já tem veterinário em Passa Tempo? Se ele encaminhar o caso, enviamos relatório a ele."
         ]
       },
       {
@@ -467,8 +496,8 @@ export const pageContent = [
     ],
     "faq": [
       [
-        "Quanto tempo leva de carro de São Brás do Suaçuí, Jeceaba, Lagoa Dourada ou Desterro de Entre Rios até a Cuidary?",
-        "O Hospital Veterinário Cuidary fica em Entre Rios de Minas, atende presencialmente 24 horas e recebe tutores de outras cidades. Tempos aproximados do Google Maps, com pista livre, até a sede do município: São Brás do Suaçuí, 21 minutos; Jeceaba, 33; Lagoa Dourada, 36; Desterro de Entre Rios, 38. De dia, a viagem pode demorar mais."
+        "Quanto tempo leva de carro das cidades vizinhas até a Cuidary?",
+        "O Hospital Veterinário Cuidary fica em Entre Rios de Minas, atende presencialmente 24 horas e recebe tutores de outras cidades. Tempos aproximados do Google Maps, com pista livre, até a sede do município: São Brás do Suaçuí, 21 minutos; Jeceaba, 33; Lagoa Dourada, 36; Desterro de Entre Rios, 38; Passa Tempo, 65; Piedade dos Gerais, 68. De dia, a viagem pode demorar mais."
       ],
       [
         "Quanto tempo leva de Lagoa Dourada até a Cuidary?",
@@ -477,6 +506,14 @@ export const pageContent = [
       [
         "Moro em Lagoa Dourada. Posso ir de madrugada?",
         "Pode. A porta fica aberta e o atendimento é presencial, 24 horas. De Lagoa Dourada são cerca de 36 minutos de carro com pista livre, e a chuva pode aumentar esse tempo. Confira a rota, sem atrasar a saída. Se tiver dúvida, o WhatsApp tem atendimento humano 24 horas. Se for emergência grave, procure o atendimento veterinário aberto mais perto de você. A Cuidary atende a qualquer hora."
+      ],
+      [
+        "Por que a viagem de Piedade dos Gerais demora tanto?",
+        "São só 36 km, mas parte do trajeto é por estradas locais. O Google Maps calcula cerca de 68 minutos com pista livre. Com chuva, pode levar mais."
+      ],
+      [
+        "Moro em Passa Tempo. Vale ir até a Cuidary?",
+        "Depende do caso e da rota. Em emergência grave, procure o atendimento aberto mais perto. Se puder viajar, são cerca de 65 minutos pela MG-270, com pista livre. Na dúvida, escreva antes no WhatsApp."
       ],
       [
         "A Cuidary tem unidade na minha cidade?",
