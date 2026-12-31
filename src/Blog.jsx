@@ -9,9 +9,12 @@ const getPost = (slug) => blogPosts.find((post) => post.slug === slug);
 const readingMinutes = (post) => Math.max(1, Math.ceil([post.intro, ...(editorial[post.slug] || []).map((section) => section.join(" "))].join(" ").split(/\s+/).length / 180));
 const formatDate = (value) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(value + "T12:00:00Z"));
 
+// Altura do recorte na capa larga do artigo, para não cortar orelhas nem potes de água.
+const coverFocus = { "cistite-idiopatica-felina": "0%", "displasia-coxofemoral": "0%", "doenca-renal-em-gatos": "60%", "giardiase-em-caes": "60%" };
+
 export function BlogCover({ post, large = false }) {
   return <div className={`blog-cover${large ? " blog-cover--large" : ""}`}>
-    <img src={`/assets/blog/${post.slug}.jpg`} alt="" loading={large ? "eager" : "lazy"} decoding="async" width="1200" height="800" />
+    <img src={`/assets/blog/${post.slug}.jpg?v=20261231`} alt="" style={{ "--cover-focus": coverFocus[post.slug] }} loading={large ? "eager" : "lazy"} decoding="async" width="1200" height="800" />
   </div>;
 }
 

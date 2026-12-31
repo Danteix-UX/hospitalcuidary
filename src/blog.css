@@ -73,6 +73,7 @@
 .blog-byline span { padding: 0 6px; }
 .blog-article-image { margin: 0 auto 56px; max-width: 1060px; }
 .blog-article-image .blog-cover { aspect-ratio: 2.2; border-radius: 32px; }
+.blog-article-image .blog-cover img { object-position: center var(--cover-focus, 20%); }
 .blog-article-image figcaption { font-size: 11px; color: #615778; margin-top: 8px; text-align: right; }
 .blog-reading-layout { display: grid; grid-template-columns: 250px minmax(0, 710px); gap: 60px; justify-content: center; align-items: start; }
 .blog-reading-sidebar { position: sticky; top: 110px; }
