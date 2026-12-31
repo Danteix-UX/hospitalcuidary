@@ -817,28 +817,33 @@ export const pageContent = [
       {
         "h": "Quanto custa o banho",
         "p": [
-          "O valor do banho depende do porte do animal:"
+          "Em cães, o valor do banho depende do porte. Em gatos, o valor é único:"
         ],
         "tabela": [
           [
-            "Porte",
+            "Animal",
             "Valor do banho"
           ],
           [
-            "Pequeno",
+            "Cão de porte pequeno",
             "R$ 45"
           ],
           [
-            "Médio",
+            "Cão de porte médio",
             "R$ 65"
           ],
           [
-            "Grande",
+            "Cão de porte grande",
             "R$ 95"
+          ],
+          [
+            "Gato",
+            "R$ 65"
           ]
         ],
         "depois": [
-          "Não sabe qual é o porte do seu pet? A equipe confirma pelo WhatsApp. Pergunte também o valor da tosa e dos outros cuidados."
+          "A tosa não está incluída nesses valores. O preço dela varia conforme o corte seja feito na tesoura ou na máquina.",
+          "Não sabe qual é o porte do seu cão? A equipe confirma pelo WhatsApp e informa o valor da tosa e dos outros cuidados."
         ]
       },
       {
@@ -926,7 +931,7 @@ export const pageContent = [
       ],
       [
         "Quanto custa o banho na Cuidary?",
-        "O banho custa R$ 45 para porte pequeno, R$ 65 para porte médio e R$ 95 para porte grande. Para saber o valor da tosa, fale com a equipe pelo WhatsApp."
+        "Para cães, o banho custa R$ 45 no porte pequeno, R$ 65 no médio e R$ 95 no grande. Para gatos, custa R$ 65. A tosa é cobrada à parte, e o valor varia se for na tesoura ou na máquina."
       ],
       [
         "Preciso agendar o banho?",
@@ -934,7 +939,7 @@ export const pageContent = [
       ],
       [
         "A Cuidary dá banho em gatos?",
-        "Sim. Fazemos banho e tosa em gatos. O banho é só com agendamento."
+        "Sim. O banho em gatos custa R$ 65 e é só com agendamento. Também fazemos tosa em gatos, cobrada à parte."
       ],
       [
         "O banho e tosa funciona 24 horas?",
