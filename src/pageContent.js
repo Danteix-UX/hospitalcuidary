@@ -789,6 +789,7 @@ export const pageContent = [
     "description": "Banho e tosa para cães e gatos em Entre Rios de Minas: tipos de tosa, preços por porte, horários e busca para porte pequeno. Só com agendamento.",
     "h1": "Banho e tosa em Entre Rios de Minas",
     "lead": "A Cuidary dá banho e faz tosa em cães e gatos, em sala climatizada, dentro do hospital veterinário. Os banhos são somente com agendamento, de segunda a sábado.",
+    "imagem": "banho-e-tosa-hero.webp",
     "whatsapp": {
       "texto": "Agendar no WhatsApp",
       "mensagem": "Olá! Quero agendar banho e tosa para o meu pet."

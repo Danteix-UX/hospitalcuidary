@@ -1516,8 +1516,11 @@ function SeoLandingPage({ page }) {
   const sections = page.sections.map((section) => (Array.isArray(section) ? { h: section[0], p: [section[1]] } : section));
   return (
     <>
-      <section className="seo-page-hero">
-        <Header theme="light" />
+      <section
+        className={`seo-page-hero${page.imagem ? " seo-page-hero--foto" : ""}`}
+        style={page.imagem ? { backgroundImage: `url("${ASSET}/${page.imagem}")` } : undefined}
+      >
+        <Header theme={page.imagem ? "dark" : "light"} />
         <div className="container seo-page-hero-inner">
           <nav className="seo-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Início</a><span>›</span><span>{page.h1}</span>
