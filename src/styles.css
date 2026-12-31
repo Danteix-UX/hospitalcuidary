@@ -3908,7 +3908,7 @@ p {
   line-height: 1.75;
 }
 .seo-article { min-width: 0; }
-.seo-article section > p + p, .seo-article section > .seo-list + p, .seo-article section > p + .seo-list, .seo-table { margin-top: 16px; }
+.seo-article section > p + p, .seo-article section > .seo-list + p, .seo-article section > p + .seo-list, .seo-article section > .seo-table + p, .seo-table { margin-top: 16px; }
 .seo-list { margin: 0 0 20px; padding-left: 22px; font-size: 17px; line-height: 1.7; }
 .seo-list li { margin-bottom: 6px; }
 .seo-more a, .coverage-guide a, .faq-travel a { color: var(--brand); font-weight: 700; text-decoration: underline; }
@@ -3916,6 +3916,7 @@ p {
 .faq-travel { margin-top: 20px; }
 .seo-table { overflow-x: auto; }
 .seo-table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; }
+.seo-table .seo-table-curta { min-width: 0; }
 .seo-table th, .seo-table td { padding: 12px 14px; border-bottom: 1px solid #e5def5; text-align: left; }
 .seo-local-box {
   margin: 58px 0;

@@ -782,5 +782,193 @@ export const pageContent = [
         "para": "/vem-de-outra-cidade"
       }
     ]
+  },
+  {
+    "slug": "banho-e-tosa-entre-rios-de-minas",
+    "title": "Banho e Tosa em Entre Rios de Minas | Cuidary",
+    "description": "Banho e tosa para cães e gatos em Entre Rios de Minas: tipos de tosa, preços por porte, horários e busca para porte pequeno. Só com agendamento.",
+    "h1": "Banho e tosa em Entre Rios de Minas",
+    "lead": "A Cuidary dá banho e faz tosa em cães e gatos, em sala climatizada, dentro do hospital veterinário. Os banhos são somente com agendamento, de segunda a sábado.",
+    "whatsapp": {
+      "texto": "Agendar no WhatsApp",
+      "mensagem": "Olá! Quero agendar banho e tosa para o meu pet."
+    },
+    "sections": [
+      {
+        "h": "O que fazemos",
+        "p": [
+          "Estes são os serviços de banho e tosa da Cuidary:"
+        ],
+        "lista": [
+          "Banho em cães e gatos.",
+          "Banho com cromoterapia.",
+          "Tosa higiênica.",
+          "Tosa na máquina.",
+          "Tosa na tesoura.",
+          "Tosa bebê.",
+          "Tosa por raça.",
+          "Tosa em gatos.",
+          "Hidratação da pelagem.",
+          "Desembolo, para soltar os nós do pelo.",
+          "Corte de unhas."
+        ]
+      },
+      {
+        "h": "Quanto custa o banho",
+        "p": [
+          "O valor do banho depende do porte do animal:"
+        ],
+        "tabela": [
+          [
+            "Porte",
+            "Valor do banho"
+          ],
+          [
+            "Pequeno",
+            "R$ 45"
+          ],
+          [
+            "Médio",
+            "R$ 65"
+          ],
+          [
+            "Grande",
+            "R$ 95"
+          ]
+        ],
+        "depois": [
+          "Não sabe qual é o porte do seu pet? A equipe confirma pelo WhatsApp. Pergunte também o valor da tosa e dos outros cuidados."
+        ]
+      },
+      {
+        "h": "Dias e horários",
+        "p": [
+          "O banho e tosa tem horário próprio, diferente do hospital:"
+        ],
+        "tabela": [
+          [
+            "Dia",
+            "Horário do banho e tosa"
+          ],
+          [
+            "Segunda a sexta",
+            "9h às 18h"
+          ],
+          [
+            "Sábado",
+            "9h às 14h"
+          ],
+          [
+            "Domingo e feriado",
+            "Fechado"
+          ]
+        ],
+        "depois": [
+          "O atendimento veterinário do hospital continua aberto 24 horas, todos os dias."
+        ]
+      },
+      {
+        "h": "Como agendar",
+        "p": [
+          "Os banhos são somente com agendamento. Chame a equipe no WhatsApp e informe:"
+        ],
+        "lista": [
+          "Se é cão ou gato, a raça e o porte.",
+          "O serviço que você quer: só banho ou banho e tosa.",
+          "Se o pelo tem nós.",
+          "Se o animal tem alguma ferida, alergia ou medo de banho."
+        ]
+      },
+      {
+        "h": "Qual tosa escolher",
+        "p": [
+          "Se ficar em dúvida, mande uma foto do seu pet. A equipe ajuda a escolher."
+        ],
+        "lista": [
+          "Tosa higiênica: apara o pelo das áreas íntimas e das patas, sem mudar o visual do corpo.",
+          "Tosa na máquina: deixa o pelo curto e por igual.",
+          "Tosa na tesoura: permite manter o pelo mais comprido e dar forma ao corte.",
+          "Tosa bebê: corte baixo e arredondado, com aparência de filhote.",
+          "Tosa por raça: segue o corte típico da raça."
+        ]
+      },
+      {
+        "h": "Buscamos pets de porte pequeno",
+        "p": [
+          "Se o seu pet é de porte pequeno, podemos buscá-lo para o banho. Combine na hora de agendar: a equipe confirma se atende o seu endereço e em quais condições."
+        ]
+      },
+      {
+        "h": "Sala climatizada e cromoterapia",
+        "p": [
+          "O banho e a tosa são feitos em sala climatizada, com temperatura controlada.",
+          "No banho com cromoterapia, luzes coloridas fazem parte do ambiente. É uma opção de experiência, não um tratamento de saúde."
+        ]
+      },
+      {
+        "h": "Viu algo diferente na pele?",
+        "p": [
+          "Ferida, coceira, falha no pelo ou mau cheiro que volta logo depois do banho merecem consulta. Banho e tosa não substituem a avaliação do veterinário, que atende no mesmo endereço."
+        ]
+      },
+      {
+        "h": "Onde fica",
+        "p": [
+          "Rua Nossa Senhora das Brotas, 179, Entre Rios de Minas, MG. É o nosso único endereço."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Onde tem banho e tosa em Entre Rios de Minas?",
+        "O Hospital Veterinário Cuidary faz banho e tosa em cães e gatos na Rua Nossa Senhora das Brotas, 179, em Entre Rios de Minas. Os banhos são somente com agendamento, de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 14h."
+      ],
+      [
+        "Quanto custa o banho na Cuidary?",
+        "O banho custa R$ 45 para porte pequeno, R$ 65 para porte médio e R$ 95 para porte grande. Para saber o valor da tosa, fale com a equipe pelo WhatsApp."
+      ],
+      [
+        "Preciso agendar o banho?",
+        "Sim. Os banhos são somente com agendamento, pelo WhatsApp."
+      ],
+      [
+        "A Cuidary dá banho em gatos?",
+        "Sim. Fazemos banho e tosa em gatos. O banho é só com agendamento."
+      ],
+      [
+        "O banho e tosa funciona 24 horas?",
+        "Não. O hospital atende 24 horas, mas o banho e tosa funciona de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 14h. Fecha no domingo e em feriados."
+      ],
+      [
+        "Vocês buscam o pet em casa?",
+        "Buscamos pets de porte pequeno. Combine ao agendar, para a equipe confirmar se atende o seu endereço."
+      ],
+      [
+        "O Pet Club inclui banho e tosa?",
+        "O plano Premium para cães inclui 2 banhos e 1 tosa higiênica por mês, com corte de unhas. O Cat Premium não inclui banho nem tosa."
+      ]
+    ],
+    "links": [
+      {
+        "texto": "plano Premium para cães, com banho e tosa higiênica",
+        "para": "/planos/premium"
+      },
+      {
+        "texto": "consulta veterinária",
+        "para": "/consulta-veterinaria-entre-rios-de-minas"
+      },
+      {
+        "texto": "vacinas para cães",
+        "para": "/vacinas-para-caes-entre-rios-de-minas"
+      },
+      {
+        "texto": "vacinas para gatos",
+        "para": "/vacinas-para-gatos-entre-rios-de-minas"
+      },
+      {
+        "texto": "hospital veterinário 24 horas",
+        "para": "/hospital-veterinario-24-horas-entre-rios-de-minas"
+      }
+    ]
   }
 ];

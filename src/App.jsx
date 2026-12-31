@@ -1512,6 +1512,7 @@ function CoveragePage({ initialPlanName = "Premium" }) {
 
 function SeoLandingPage({ page }) {
   const related = relatedPages[page.slug].map((slug) => seoPages.find((item) => item.slug === slug));
+  const whatsappUrl = page.whatsapp ? buildWhatsAppUrl(page.whatsapp.mensagem) : WHATSAPP_URL;
   const sections = page.sections.map((section) => (Array.isArray(section) ? { h: section[0], p: [section[1]] } : section));
   return (
     <>
@@ -1525,7 +1526,7 @@ function SeoLandingPage({ page }) {
           <h1>{page.h1}</h1>
           <p className="seo-lead">{page.lead}</p>
           <div className="seo-hero-actions">
-            <a className="button whatsapp" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Falar no WhatsApp</a>
+            <a className="button whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> {page.whatsapp?.texto || "Falar no WhatsApp"}</a>
             <a className="button maps" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer"><FaMapMarkerAlt aria-hidden="true" /> Como chegar</a>
           </div>
         </div>
@@ -1538,10 +1539,10 @@ function SeoLandingPage({ page }) {
                 <h2>{h}</h2>
                 {p.map((text) => <p key={text}>{text}</p>)}
                 {lista && <ul className="seo-list">{lista.map((item) => <li key={item}>{item}</li>)}</ul>}
-                {depois.map((text) => <p key={text}>{text}</p>)}
+                {!tabela && depois.map((text) => <p key={text}>{text}</p>)}
                 {tabela && (
                   <div className="seo-table" tabIndex={0} role="region" aria-label={h}>
-                    <table>
+                    <table className={tabela[0].length === 2 ? "seo-table-curta" : undefined}>
                       <thead><tr>{tabela[0].map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead>
                       <tbody>{tabela.slice(1).map((row) => (
                         <tr key={row[0]}>{row.map((cell, index) => (index ? <td key={index}>{cell}</td> : <th scope="row" key={index}>{cell}</th>))}</tr>
@@ -1549,12 +1550,13 @@ function SeoLandingPage({ page }) {
                     </table>
                   </div>
                 )}
+                {tabela && depois.map((text) => <p key={text}>{text}</p>)}
               </section>
             ))}
             <aside className="seo-local-box">
               <strong>Cuidary • Hospital Veterinário 24 horas</strong>
               <p>{ADDRESS}</p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp: +55 31 99911-6515</a>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp: +55 31 99911-6515</a>
             </aside>
             <section className="seo-faq">
               <p className="eyebrow">Perguntas frequentes</p>

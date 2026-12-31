@@ -39,10 +39,19 @@ const pageServices = {
   "cirurgia-veterinaria-entre-rios-de-minas": "Cirurgia veterinária de emergência",
   "raio-x-veterinario-entre-rios-de-minas": "Raio X veterinário com agendamento",
   "exames-veterinarios-entre-rios-de-minas": "Exames laboratoriais veterinários",
+  "banho-e-tosa-entre-rios-de-minas": "Banho e tosa para cães e gatos, com agendamento",
+};
+// Horário próprio do serviço, quando difere das 24 horas do hospital.
+const serviceHours = {
+  "banho-e-tosa-entre-rios-de-minas": [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
+  ],
 };
 const pageService = ({ slug, description }) => pageServices[slug] ? [{
   "@context": "https://schema.org", "@type": "Service",
   name: pageServices[slug], description, url: `${SEO_BASE_URL}/${slug}`, provider: hospitalRef,
+  ...(serviceHours[slug] && { hoursAvailable: serviceHours[slug] }),
 }] : [];
 
 export const landingSchema = (page) => [hospitalSchema, ...pageService(page), breadcrumb([page.h1, `/${page.slug}`])];
