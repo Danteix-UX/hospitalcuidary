@@ -221,11 +221,13 @@ const plans = [
   },
 ];
 
-// O desconto do Essencial vale só para procedimentos elegíveis. Telemedicina e assistência funerária esperam decisão.
+// O desconto do Essencial vale só para procedimentos elegíveis. Telemedicina espera decisão.
 const discountLabel = (plan, item) =>
-  plan.shortName === "Essencial" && !/^(Telemedicina|Assistência Funerária)/.test(item)
+  plan.shortName === "Essencial" && !/^Telemedicina/.test(item)
     ? `${plan.procedureDiscount}% se elegível`
     : `${plan.procedureDiscount}% OFF`;
+
+const FUNERAL_NOTE = "Carência própria, conforme o contrato da funerária.";
 
 const hiddenPlanNames = new Set(["Basic"]);
 const visiblePlans = plans.filter((plan) => !hiddenPlanNames.has(plan.shortName));
@@ -287,9 +289,11 @@ const planComparisonRows = [
   },
   {
     label: "Assistência Funerária Pet",
+    note: FUNERAL_NOTE,
+    noteForAll: true,
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
-      Essencial: { text: "20% OFF", tone: "discount" },
+      Essencial: { text: "Inclusa", tone: "included" },
       Premium: { text: "Inclusa", tone: "included" },
       "Cat Premium": { text: "Inclusa", tone: "included" },
     },
@@ -341,7 +345,7 @@ const planComparisonRows = [
   },
   {
     label: "Táxi pet",
-    note: "Premium: até 15 km a partir da Cuidary. Ida e volta juntas contam como uma utilização.",
+    note: "Premium: até 15 km a partir da Cuidary, contados pelo caminho do carro. Ida e volta juntas contam como uma utilização.",
     values: {
       Basic: { text: "10% OFF", tone: "discount" },
       Essencial: { text: "Não incluso", tone: "unavailable" },
@@ -875,7 +879,10 @@ function PlanCard({ plan }) {
         {plan.cat
           ? catPlanFeatures.map(([feature, benefit]) => (
               <li key={feature}>
-                <span>{feature}</span>
+                <span>
+                  {feature}
+                  {feature === "Assistência Funerária Pet" && <span className="taxi-note">{FUNERAL_NOTE}</span>}
+                </span>
                 <small className={feature === "Táxi pet" ? "benefit-chip unavailable" : undefined}>{benefit}</small>
               </li>
             ))
@@ -886,7 +893,7 @@ function PlanCard({ plan }) {
               if (feature === "Urgência e Emergência 24h") benefit = "Incluso";
               if (feature === "Vacinas V10, Raiva e Quíntupla") benefit = "3 vacinas inclusas";
               if (plan.featured && feature === "Telemedicina 24h") benefit = "Incluso";
-              if (plan.featured && feature === "Assistência Funerária Pet") benefit = "Inclusa";
+              if (feature === "Assistência Funerária Pet") benefit = "Inclusa";
               if (plan.featured && feature === "Castração") benefit = "Proced. + anestesia";
               if (plan.featured && feature === "Banho") benefit = "2 por mês";
               if (plan.featured && feature === "Tosa higiênica") benefit = "1 por mês";
@@ -896,8 +903,9 @@ function PlanCard({ plan }) {
                   <span>
                     {feature}
                     {plan.featured && feature === "Táxi pet" && (
-                      <span className="taxi-note">Ida e volta contam como 1 uso</span>
+                      <span className="taxi-note">Distância pelo caminho do carro. Ida e volta contam como 1 uso</span>
                     )}
+                    {feature === "Assistência Funerária Pet" && <span className="taxi-note">{FUNERAL_NOTE}</span>}
                   </span>
                   <small className={taxiUnavailable ? "benefit-chip unavailable" : undefined}>{benefit}</small>
                 </li>
@@ -984,9 +992,7 @@ function CoverageBenefit({ category, procedure, plan }) {
     category.id === "consultas" &&
     includedGeneralConsultations.has(procedureName);
   const isUrgencyOrEmergency = category.id === "urgencia-emergencia";
-  const isPremiumFuneralAssistance =
-    procedureName === "Assistência Funerária Pet" &&
-    (plan.shortName === "Premium" || plan.cat);
+  const isFuneralAssistance = procedureName === "Assistência Funerária Pet";
   const isPremiumCastrationIncluded =
     (plan.shortName === "Premium" || plan.cat) &&
     category.id === "castracao" &&
@@ -999,11 +1005,11 @@ function CoverageBenefit({ category, procedure, plan }) {
     isIncludedVaccine ||
     isIncludedGeneralConsultation ||
     isUrgencyOrEmergency ||
-    isPremiumFuneralAssistance ||
+    isFuneralAssistance ||
     isPremiumCastrationIncluded ||
     ((plan.shortName === "Premium" || plan.cat) && category.id === "servicos" && procedureName === "Limpeza de ouvido");
-  const waitingPeriod = isPremiumFuneralAssistance
-    ? "Consultar regras"
+  const waitingPeriod = isFuneralAssistance
+    ? "Conforme o contrato da funerária"
     : isPremiumCastrationIncluded
     ? "180 dias"
     : isIncludedVaccine
@@ -1025,7 +1031,7 @@ function CoverageBenefit({ category, procedure, plan }) {
         <td data-label="Serviço">
           <strong className="aesthetic-service-name">{procedure.name}</strong>
           {includedAesthetic && procedure.name === "Táxi pet" && (
-            <span className="taxi-note">Ida e volta juntas contam como uma utilização.</span>
+            <span className="taxi-note">Até 15 km pelo caminho do carro. Ida e volta juntas contam como uma utilização.</span>
           )}
         </td>
         <td data-label="Seu benefício"><span className={`benefit-chip ${taxiUnavailable ? "unavailable" : includedAesthetic ? "included" : "discount"}`}>{benefit}</span></td>
@@ -1156,7 +1162,7 @@ function PlanComparison() {
                 <li key={row.label}>
                   <span>
                     {row.label}
-                    {plan.featured && row.note && <span className="taxi-note">{row.note}</span>}
+                    {(plan.featured || row.noteForAll) && row.note && <span className="taxi-note">{row.note}</span>}
                   </span>
                   <ComparisonValue benefit={row.values[plan.shortName]} />
                 </li>
@@ -1270,21 +1276,22 @@ function CoveragePage({ initialPlanName = "Premium" }) {
                 <span className="coverage-plan-kicker">Você está conferindo</span>
                 <h3>{selectedPlan.name}</h3>
                 {selectedPlan.cat ? (
-                  <p>Quatro consultas generalistas por ano, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto.</p>
+                  <p>Quatro consultas generalistas por ano, urgência, emergência e vacinas felinas estão inclusas. Castração, telemedicina e assistência funerária pet seguem as condições do Cat Premium; os demais procedimentos têm 20% de desconto. A funerária tem carência própria, conforme o contrato dela.</p>
                 ) : selectedPlan.shortName === "Premium" ? (
                   <p>
                     Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
                     Quíntupla estão inclusas. Na castração, somente o procedimento e a
                     anestesia estão inclusos após 180 dias; internação e medicamentos têm
                     20% de desconto. Na estética, são 2 banhos, 1 tosa higiênica e
-                    {" "}2 táxis pet por mês, até 15 km. A Assistência Funerária Pet também está inclusa.
-                    {" "}O táxi pet pode ser usado 2 vezes por mês, até 15 km da Cuidary. Ida e volta juntas contam como uma utilização.
+                    {" "}2 táxis pet por mês, até 15 km. A Assistência Funerária Pet também está inclusa, com carência própria, conforme o contrato da funerária.
+                    {" "}O táxi pet pode ser usado 2 vezes por mês, até 15 km da Cuidary, contados pelo caminho do carro. Ida e volta juntas contam como uma utilização.
                   </p>
                 ) : (
                   <p>
                     Quatro consultas generalistas por ano, urgência, emergência, Raiva, V10 e
                     Quíntupla estão inclusas. Há {selectedPlan.procedureDiscount}% de desconto em
-                    procedimentos elegíveis. Consulte a equipe.
+                    procedimentos elegíveis. Consulte a equipe. A Assistência Funerária Pet está
+                    inclusa, com carência própria, conforme o contrato da funerária.
                   </p>
                 )}
               </div>
