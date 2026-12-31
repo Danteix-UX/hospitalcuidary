@@ -9,11 +9,13 @@ import {
   FaShieldAlt,
   FaWhatsapp,
 } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 import { SiWaze } from "react-icons/si";
 import { coverageCategories, premiumSizeOptions } from "./coverageData";
 import { SEO_BASE_URL, hiddenPlanSlugs, homeSeo, planSeo, seoPages, teamPages } from "./seoData";
 import { hospitalSchema, landingSchema, planSchema, teamSchema } from "./schema";
 import { relatedPages } from "./relatedMap";
+import { googleReviews } from "./reviewsData";
 import { blogPosts, blogSchema } from "./blogData";
 import { BlogArticle, BlogIndex } from "./Blog";
 
@@ -361,34 +363,6 @@ const planComparisonRows = [
       Premium: { text: "Indisponível", tone: "unavailable" },
       "Cat Premium": { text: "Indisponível", tone: "unavailable" },
     },
-  },
-];
-
-const testimonials = [
-  {
-    image: "testimonial-01.png",
-    name: "Fernanda Beuren",
-    role: "Esteticista Especialista em Estética Integrativa e em tecnológica",
-  },
-  {
-    image: "testimonial-02.png",
-    name: "Carolina Mattei de Reis",
-    role: "Biomédica Esteta - CM Clínica Estética Avançada & Saúde",
-  },
-  {
-    image: "testimonial-03.png",
-    name: "Patrícia Rodella",
-    role: "Farmacêutica-Bioquímica e Esteta, doutora de Ciências Farmacêuticas",
-  },
-  {
-    image: "testimonial-04.png",
-    name: "Bruna Serolli",
-    role: "Linfoterapeuta - Clínica Kurah",
-  },
-  {
-    image: "testimonial-05.png",
-    name: "Leonardo Bündrich",
-    role: "Cirurgião-dentista e mestre Estomatologista",
   },
 ];
 
@@ -1629,6 +1603,31 @@ function TeamSeoPage({ page }) {
   );
 }
 
+function Reviews() {
+  const carouselRef = useMobileCarousel(".review-card", 5200);
+  if (!googleReviews.length) return null;
+
+  return (
+    <section className="reviews" id="avaliacoes" aria-label="Avaliações de clientes no Google">
+      <div className="container review-grid" ref={carouselRef}>
+        {googleReviews.map((review) => (
+          <figure className="review-card" key={review.photo}>
+            <figcaption>
+              <img src={`${ASSET}/${review.photo}`} alt="" width="64" height="64" loading="lazy" />
+              <strong>{review.name}</strong>
+              <FcGoogle role="img" aria-label="Avaliação no Google" />
+            </figcaption>
+            <blockquote>{review.text}</blockquote>
+            <span className="review-stars" role="img" aria-label={`Nota ${review.rating} de 5`}>
+              {"★".repeat(review.rating)}
+            </span>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function FAQ() {
   return (
     <section className="faq-section" id="contato">
@@ -1948,7 +1947,7 @@ export default function App({ serverPath = "/" }) {
     <>
       <Hero />
       <main>
-        <Structure /><Services /><CareBanner /><Team /><Club /><FAQ />
+        <Structure /><Services /><CareBanner /><Team /><Club /><Reviews /><FAQ />
       </main>
       <Footer />
       <FloatingWhatsApp />
